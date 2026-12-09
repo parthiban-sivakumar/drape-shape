@@ -235,8 +235,9 @@ ul, ol { margin: 0; padding: 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 0 var(--m) 56px; background: var(--unbleached); }
 .split-card { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--white); }
 .split-card:hover img { transform: scale(1.03); }
+.split-card img.pin-bottom { object-position: 50% 100%; transform-origin: 50% 100%; }
 .split-copy { position: absolute; z-index: 1; right: 20px; bottom: 20px; text-align: right; color: var(--ink); }
-.split-copy::before { content: ""; position: absolute; z-index: -1; inset: -75% -35% -45% -55%; pointer-events: none; background: radial-gradient(closest-side at 55% 56%, rgba(251, 249, 243, .95) 0%, rgba(251, 249, 243, .88) 52%, rgba(251, 249, 243, .55) 78%, rgba(251, 249, 243, 0) 100%); }
+.split-copy::before { content: ""; position: absolute; z-index: -1; inset: -75% -35% -45% -55%; pointer-events: none; background: radial-gradient(closest-side at 55% 56%, rgba(251, 249, 243, .7) 0%, rgba(251, 249, 243, .5) 55%, rgba(251, 249, 243, .2) 80%, rgba(251, 249, 243, 0) 100%); }
 .split-title { margin-bottom: 14px; font: 500 48px/52px var(--serif); letter-spacing: -0.03em; text-shadow: 0 0 18px rgba(251, 249, 243, .9), 0 0 3px rgba(251, 249, 243, .8); }
 .split-btns { display: flex; justify-content: flex-end; gap: 8px; }
 .split-btns .btn { background: var(--ink); border-color: var(--ink); color: var(--white); }
