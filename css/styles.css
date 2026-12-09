@@ -45,11 +45,10 @@ ul, ol { margin: 0; padding: 0; }
 .u { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .wrap { padding-left: var(--m); padding-right: var(--m); }
 
-/* ---------- The name ---------- */
-.logo { display: inline-flex; align-items: baseline; white-space: nowrap; color: var(--ink); font: 500 30px/1 var(--serif); letter-spacing: -0.03em; }
-.logo .dab { flex: none; width: .25em; height: .217em; margin-left: .02em; fill: var(--turmeric); }
-.logo-stack { display: block; font-size: 44px; line-height: .84; color: var(--white); }
-.logo-stack .dab { display: inline-block; vertical-align: baseline; }
+/* ---------- The name: the official logo files in assets/logo ---------- */
+.logo { display: inline-flex; align-items: center; flex: none; }
+.logo img { display: block; width: auto; height: 29px; }
+.logo-stack img { height: 79px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -307,7 +306,7 @@ ul, ol { margin: 0; padding: 0; }
 .buyers-panel { width: min(640px, 100%); }
 .quick-panel { width: min(520px, 100%); }
 .panel-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 24px; border-bottom: 1px solid var(--line); }
-.panel-head .logo { font-size: 26px; }
+.panel-head .logo img { height: 25px; }
 .panel-kicker { font: 500 14px/20px var(--sans); }
 .panel-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 28px 24px 40px; }
 .panel-title { margin-bottom: 14px; font: 500 32px/38px var(--serif); letter-spacing: -0.025em; }
@@ -438,7 +437,7 @@ ul, ol { margin: 0; padding: 0; }
   .promo { height: 30px; }
   .promo-set span { padding: 0 22px; font-size: 11px; }
   .site-header { height: 56px; padding: 0 12px; }
-  .logo { font-size: 25px; }
+  .site-header .logo img { height: 24px; }
   .tools { gap: 8px; }
   .hide-s { display: none; }
 

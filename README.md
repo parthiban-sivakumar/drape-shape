@@ -12,7 +12,10 @@ js/products.js      ← YOUR PRODUCT CATALOGUE
 js/main.js          shelves, quick view, enquiry list, side panels, forms
 js/motion.js        the slider at the top and the running line above the header
 js/loom.js          shows your own loom video and photos once you add them
-assets/             favicon, brand photos, product photos, mill photos
+assets/logo/        the official logo files (header, footer, search engines)
+assets/icons/       browser tab and phone home-screen icons
+assets/             brand photos, product photos, mill photos
+site.webmanifest    names the phone home-screen icons
 robots.txt, sitemap.xml
 ```
 
@@ -69,14 +72,14 @@ For direct delivery, create a free form at https://formspree.io and paste its UR
 
 ## 5. Online
 
-The site is live on GitHub Pages: **https://parthiban-sivakumar.github.io/drape-shape/** (repository `parthiban-sivakumar/drape-shape`). Every push to `main` updates it within a minute or two.
+The site is live at **https://drapeshape.com/** (www.drapeshape.com goes to the same place). It is hosted free on GitHub Pages from the repository `parthiban-sivakumar/drape-shape`; every push to `main` updates it within a minute or two. The `CNAME` file holds the domain: don't delete it.
+
+The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → drapeshape.com → Advanced DNS) has:
+- four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (GitHub Pages' published addresses)
+- one `CNAME` record: `www` → `parthiban-sivakumar.github.io.`
+- Namecheap email forwarding (mail settings), left as it was
 
 Until `email` in `js/config.js` holds a real address, the site hides every email link and sends enquiries and price-list requests by WhatsApp. Put your address in `email` (or set up `formEndpoint`, step 4) and the email buttons come back.
-
-**Your own domain (e.g. drapeshape.com):**
-1. In the repository on GitHub: Settings → Pages → Custom domain, enter `www.yourdomain.com` and save. Tick "Enforce HTTPS" once it is offered.
-2. At your domain registrar, add a `CNAME` record: host `www`, value `parthiban-sivakumar.github.io`. For the bare domain, add four `A` records for host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-3. Replace `https://parthiban-sivakumar.github.io/drape-shape/` with your domain in `index.html` (canonical, og:url, og:image and the JSON-LD block), `robots.txt` and `sitemap.xml`.
 
 ## 6. Getting found by buyers worldwide
 
@@ -95,11 +98,19 @@ A website works best when buyers are sent to it:
 The layout and behaviour follow a fashion storefront the owner chose: running line, sticky header with the name in the centre, slider, product shelves with tabs and arrows, category tiles, full-width pictures, and a dark footer. Nothing of that store's content is used.
 
 Everything you see follows the Drape Shape design system ("The idea"):
-- The name is always lowercase, "drape shape", in Newsreader 500, and its full stop is the turmeric dab (the `#i-dab` shape in `index.html`). Never set it in capitals, never recolour the dab, never replace it with a circle.
+- The name is always lowercase, "drape shape", in Newsreader 500, and its full stop is the turmeric dab. The site shows it from the logo files in `assets/logo/`, so never retype it as text. Never set it in capitals, never recolour the dab, never replace it with a circle.
 - Colours: cotton white `#FFFFFF`, loom ink `#1C1A16` for all text, turmeric `#E39B12` only for the dab, unbleached `#F4F1EA`, woven gold `#BB8113` for woven borders only, secondary text `#6E675C`.
 - Type: Newsreader for the name, headlines and the story; Hanken Grotesk for everything else. Sentence case. Square buttons.
 
-The favicon is an ink square with the dab. Before registering the name, run a trademark search for "Drape Shape" in India and in your main export markets.
+Logo files on the site:
+- `assets/logo/drape-shape-one-line.svg`: header and menu.
+- `assets/logo/drape-shape-stacked-reversed.svg`: the dark footer.
+- `assets/logo/drape-shape-stacked.svg` and `drape-shape-logo.png` (1200 px): for search engines, email signatures and anything else on a light background.
+- `assets/icons/`: the browser tab icon (`favicon.svg`, `favicon.ico`) and phone home-screen icons. Each is the dab on an ink square.
+
+The letters in these files are already shapes, so they look the same whether or not the web font loads. The full pack for printers (PDF, 6000 px PNG, every version, with a guide) is in `brand-book/logo/`. That folder stays on this computer and is not published.
+
+Before registering the name, run a trademark search for "Drape Shape" in India and in your main export markets.
 
 ## Preview locally
 
