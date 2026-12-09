@@ -77,6 +77,7 @@ The site is live at **https://drapeshape.com/** (www.drapeshape.com goes to the 
 The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → drapeshape.com → Advanced DNS) has:
 - four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (GitHub Pages' published addresses)
 - one `CNAME` record: `www` → `parthiban-sivakumar.github.io.`
+- one `TXT` record for `@`: `google-site-verification=...` (keeps Google Search Console verified)
 - Namecheap email forwarding (mail settings), left as it was
 
 **Email:** the site shows **enquiry@drapeshape.com** (set in `js/config.js`). Namecheap forwards enquiry@, sales@ and info@drapeshape.com to the owner's Outlook inbox (Namecheap → Domain List → drapeshape.com → Redirect Email). Forwarding only receives: replies go out from the Outlook address unless Outlook is set up to send as the drapeshape.com address. **Website forms:** the enquiry form and the footer price-list form send straight to enquiry@drapeshape.com through FormSubmit (free, no account; `formEndpoint` in `js/config.js`). FormSubmit activates once: its first submission sends an "Activate form" email, and the link in it must be clicked. Until then, or if FormSubmit is down, the form falls back to opening the visitor's email app. If `email` is ever emptied or set to an @example.com placeholder and `formEndpoint` is empty, the site hides email links and sends enquiries by WhatsApp instead.
@@ -94,7 +95,7 @@ Check them after any change with Google's Rich Results Test (search.google.com/t
 
 A website works best when buyers are sent to it:
 
-- **Google Search Console:** add your domain and submit `sitemap.xml` so Google indexes the site.
+- **Google Search Console:** set up on 9 Dec 2026. drapeshape.com is a verified domain property in the owner's Google account, and `https://drapeshape.com/sitemap.xml` is submitted. Verification relies on the `google-site-verification=...` TXT record at Namecheap: don't delete it. Check Search Console → Pages and Performance every few weeks; to add a business Google account later, use Settings → Users and permissions.
 - **Google Business Profile:** your listing ("Sri Angalamman Textiles, Textile exporter", 156 East Street, Vettuva Palayam Rd) has **no phone number or website yet**. Claim it with "Own this business?", then add your phone and this website's address. Buyers who search your name will land straight on the site.
 - **B2B marketplaces:** IndiaMART, TradeIndia, ExportersIndia, Fibre2Fashion and Alibaba. Link each profile back to this site.
 - **WhatsApp Business:** set up a product catalogue and put the website link in your profile.
