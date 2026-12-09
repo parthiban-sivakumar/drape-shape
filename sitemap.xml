@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drapeshape.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://drapeshape.com/assets/brand/hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/brand/loom.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/brand/range.jpg</image:loc></image:image>
@@ -39,5 +39,59 @@
   <url>
     <loc>https://drapeshape.com/privacy.html</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/dhotis/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/products/gold-jari.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/kasavu/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/range/kerala-kasavu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/sarongs-towels/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/range/sarongs-towels.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/tea-towels/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/range/tea-towels.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/cotton-fabric/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/range/cotton-fabric.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/ihram-ceremony-cloth/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/range/ceremony-cloth.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/markets/uk-ireland/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/markets/gulf/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/markets/australia-new-zealand/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/markets/usa-canada/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/labelling/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://drapeshape.com/festival-calendar/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>

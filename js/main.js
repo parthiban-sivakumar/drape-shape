@@ -515,6 +515,16 @@
     openPanel(contact, '#f-name');
   });
 
+  // A "Request a quote" link from a range or market page ("/?want=...#contact")
+  // fills in the message, then the address is tidied back to "/#contact".
+  var want = new URLSearchParams(location.search).get('want');
+  if (want) {
+    want = want.slice(0, 200);
+    var wantMsg = $('#f-message');
+    if (wantMsg && !wantMsg.value.trim()) { wantMsg.value = want; wantMsg.dataset.prefilled = want; }
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+  }
+
   // Opening the page at #contact, #buyers, #export or #faq opens that panel.
   if (PANEL_LINKS[location.hash]) {
     var h = PANEL_LINKS[location.hash];

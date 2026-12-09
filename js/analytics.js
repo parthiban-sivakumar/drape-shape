@@ -71,7 +71,7 @@
       bar.setAttribute('role', 'region');
       bar.setAttribute('aria-label', 'Cookie choice');
       bar.innerHTML =
-        '<p class="cookie-text">We would like to count visits with Google Analytics cookies. <a href="privacy.html">Privacy</a></p>' +
+        '<p class="cookie-text">We would like to count visits with Google Analytics cookies. <a href="/privacy.html">Privacy</a></p>' +
         '<div class="cookie-btns">' +
           '<button type="button" class="btn btn-s btn-line" data-cookie="no">Decline</button>' +
           '<button type="button" class="btn btn-s btn-ink" data-cookie="yes">Accept</button>' +
