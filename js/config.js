@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   address: "156, East Street, Vettuva Palayam Road, Nasiyanur, Erode, Tamil Nadu 638107, India",
 
   // Google Maps link for "Get directions" (from your Google Business listing)
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sri+Angalamman+Textiles+156+East+Street+Vettuva+Palayam+Road+Nasiyanur+638107",
+  mapsUrl: "https://maps.google.com/?cid=18021749625955896761",
   hours: "Monday to Saturday, 9 am to 7 pm IST",
 
   // Video and photos of your own looms, used when filled in: a video file plays behind "Woven in Erode", a YouTube link adds a "Watch the looms" button, and photos lead the "From our mill" row.
