@@ -30,6 +30,7 @@
     if (!waNumber) return '';
     return 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
   }
+  var track = function (name, params) { if (window.dsTrack) window.dsTrack(name, params); };
   var defaultWaText = 'Hello ' + BRAND + ', I found your website and would like to know more about your cotton dhotis.';
 
   function bindConfig() {
@@ -338,6 +339,7 @@
     $$('[data-open-drawer].chip').forEach(function (b) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); });
     var label = optionLabel(p, idx);
     toast(p.name + (label ? ' (' + label + ')' : '') + ' added', 'View list', function () { openPanel(drawer); });
+    track('add_to_enquiry', { item_id: p.id, item_name: p.name + (label ? ' (' + label + ')' : '') });
   }
 
   function itemLines() {
@@ -426,6 +428,7 @@
 
   function openPanel(panel, focusSel, scrollTo) {
     if (!panel) return;
+    if (panel.id === 'contact' && openP !== panel) track('open_quote_form');
     if (openP && openP !== panel) closePanel(false, true);
     if (!openP) lastFocus = document.activeElement;
     if (toastEl) { clearTimeout(toastTimer); toastEl.classList.remove('is-visible'); }
@@ -650,6 +653,7 @@
     }).then(function () {
       unlock();
       setStatus('Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has been sent. We will reply within one working day.', 'success');
+      track('generate_lead', { form_name: 'enquiry', buyer_type: d.buyerType || '', products_in_list: items.length });
       form.reset();
       items = [];
       persist();
@@ -673,6 +677,7 @@
     var url = waURL(buildMessage(collect()));
     if (!url) { setStatus('WhatsApp is not set up yet. Please use Send enquiry instead.', 'error'); return; }
     window.open(url, '_blank', 'noopener');
+    track('whatsapp_click', { link_location: 'enquiry_form' });
     setStatus('WhatsApp should open with your enquiry ready to send.', 'success');
   });
 
@@ -717,6 +722,7 @@
       }).then(function () {
         unlock();
         pSay('Thank you. We will email the price list within one working day.');
+        track('generate_lead', { form_name: 'price_list', buyer_type: kind });
         priceForm.reset();
       }, function () {
         unlock();

@@ -518,3 +518,27 @@ ul, ol { margin: 0; padding: 0; }
   .hero-track, .rail, .panel, .veil, .toast { transition: none; scroll-behavior: auto; }
   .tile img, .cat img, .mill-ph img, .strip-ph img, .split-card img, .pc-open img { transition: none; }
 }
+
+/* ---------- Cookie notice ---------- */
+.cookie { position: fixed; z-index: 70; left: 24px; bottom: 24px; max-width: 540px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 16px 18px; background: var(--white); color: var(--ink); box-shadow: 0 6px 28px rgba(28, 26, 22, .16); }
+.cookie[hidden] { display: none; }
+.cookie-text { flex: 1 1 260px; font: 400 14px/20px var(--sans); }
+.cookie-text a, .legal a, .legal .link-btn { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cookie-btns { display: flex; gap: 8px; }
+.legal .link-btn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+@media (max-width: 767px) {
+  .cookie { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 14px; }
+  .cookie-btns { width: 100%; }
+  .cookie-btns .btn { flex: 1; }
+}
+
+/* ---------- Privacy page ---------- */
+.doc-top { display: flex; justify-content: center; padding: 22px var(--m); background: var(--white); border-bottom: 1px solid var(--line); }
+.doc { max-width: 720px; margin: 0 auto; padding: 56px var(--m) 88px; }
+.doc h1 { font: 500 48px/56px var(--serif); letter-spacing: -0.03em; }
+.doc-date { margin-top: 8px; font-size: 14px; color: var(--sec); }
+.doc h2 { margin-top: 40px; font: 500 24px/30px var(--serif); letter-spacing: -0.015em; }
+.doc p { margin-top: 10px; }
+.doc a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.doc .btn { margin-top: 44px; text-decoration: none; }
+@media (max-width: 767px) { .doc { padding: 36px 20px 64px; } .doc h1 { font-size: 36px; line-height: 42px; } }

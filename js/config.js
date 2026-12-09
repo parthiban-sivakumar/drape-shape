@@ -48,5 +48,9 @@ window.SITE_CONFIG = {
   // FormSubmit (free, no account): https://formsubmit.co/ajax/<your address>.
   // The very first submission sends an "Activate form" email to that address;
   // click it once. Empty it ("") and the form opens the visitor's email app instead.
-  formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com"
+  formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com",
+
+  // Google Analytics measurement ID ("G-…"). Visitors see a cookie notice, and
+  // Analytics loads only for those who tap Accept. Empty it ("") to switch off.
+  gaId: "G-LN40DX2S13"
 };

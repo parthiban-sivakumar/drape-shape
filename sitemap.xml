@@ -36,4 +36,8 @@
     <image:image><image:loc>https://drapeshape.com/assets/products/premium-double.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/products/velcro-ready-wear.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://drapeshape.com/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
 </urlset>
