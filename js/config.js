@@ -1,0 +1,43 @@
+/*
+ * ============================================================
+ *  BUSINESS DETAILS: edit this file to update the whole site
+ * ============================================================
+ *  Every phone number, email, WhatsApp link and address on the
+ *  website is filled in from the values below.
+ */
+window.SITE_CONFIG = {
+  brandName: "Drape Shape",               // the export brand: shown in messages and the page title
+  businessName: "Sri Angalamman Textiles",  // the company: shown in the footer and on documents
+  tagline: "We weave it straight. You give it shape.",
+
+  // Shown on the page (any format you like)
+  phoneDisplay: "+91 8610849174",
+
+  // WhatsApp number: digits only, with country code, no "+" or spaces.
+  // If left empty, WhatsApp buttons point visitors to the enquiry form instead.
+  whatsappNumber: "918610849174",
+
+  // Where enquiries are emailed
+  email: "sales@example.com",
+
+  address: "156, East Street, Vettuva Palayam Road, Nasiyanur, Erode, Tamil Nadu 638107, India",
+
+  // Google Maps link for "Get directions" (from your Google Business listing)
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sri+Angalamman+Textiles+156+East+Street+Vettuva+Palayam+Road+Nasiyanur+638107",
+  hours: "Monday to Saturday, 9 am to 7 pm IST",
+
+  // Video and photos of your own looms, used when filled in: a video file plays behind "Woven in Erode", a YouTube link adds a "Watch the looms" button, and photos lead the "From our mill" row.
+  // millVideo: a YouTube link (e.g. "https://youtu.be/xxxxxxxxxxx") or a file like "assets/mill/looms.mp4"
+  // millPhotos: a list of photo files, e.g. ["assets/mill/loom-1.jpg", "assets/mill/loom-2.jpg"]
+  millVideo: "",
+  millPhotos: [],
+
+  // Optional registration numbers (shown in the footer only when filled in)
+  gstin: "",
+  iec: "",
+
+  // Optional: a form service URL (e.g. https://formspree.io/f/xxxxxxx).
+  // When set, the enquiry form is delivered straight to your inbox.
+  // When empty, the form opens the visitor's email app with the enquiry ready to send.
+  formEndpoint: ""
+};

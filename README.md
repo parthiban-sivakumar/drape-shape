@@ -1,0 +1,109 @@
+# Drape Shape: website
+
+The export website for **Drape Shape**, the export brand of Sri Angalamman Textiles (Nasiyanur, Erode): a powerloom mill that weaves unstitched cotton dhotis, Kerala kasavu mundus, kasavu sarees and more.
+
+It's a plain HTML/CSS/JS site, so there's nothing to install or build. It can be hosted for free on GitHub Pages, Netlify or Cloudflare Pages.
+
+```
+index.html          the page
+css/styles.css      design and layout
+js/config.js        ← YOUR CONTACT DETAILS (edit this first)
+js/products.js      ← YOUR PRODUCT CATALOGUE
+js/main.js          shelves, quick view, enquiry list, side panels, forms
+js/motion.js        the slider at the top and the running line above the header
+js/loom.js          shows your own loom video and photos once you add them
+assets/             favicon, brand photos, product photos, mill photos
+robots.txt, sitemap.xml
+```
+
+## 1. Add your contact details (required before going live)
+
+Open `js/config.js` and replace the placeholders:
+
+| Field | What to put |
+|---|---|
+| `phoneDisplay` | Your phone as you want it shown, e.g. `+91 98xxx xxxxx` |
+| `whatsappNumber` | Digits only with country code, e.g. `9198xxxxxxxx`. This turns on every WhatsApp button. |
+| `email` | The inbox where enquiries should arrive |
+| `address` | Full mill address |
+| `gstin`, `iec` | Optional; shown in the footer when filled in |
+| `formEndpoint` | Optional; see step 4 |
+
+Every phone, email and WhatsApp link on the site reads from this one file.
+
+## 2. Check the trade terms
+
+These are sensible defaults. Change them in `index.html` so they match how you actually work. They appear in three places: the "For buyers" panel (search for "Minimum order"), the quick view of each product (`js/main.js`, "500 pieces a design") and the running line at the top:
+- MOQ: 500 pcs per design
+- Lead time: 15–30 days
+- Payment: T/T or L/C
+- Ports: Chennai, Tuticorin, Cochin
+
+## 3. Replace the sample photos with your own (most important for overseas buyers)
+
+All the pictures on the site were generated with AI image tools to show the kind of goods you make. None of them were taken at your unit. The site says so in plain words in a note under "From our mill". Keep that note until the pictures are your own: buyers who order from a photo expect to receive what it shows.
+
+| Where on the page | File(s) | Best shape |
+|---|---|---|
+| Slider at the top | `assets/brand/hero.jpg`, `assets/brand/loom.jpg` | wide 16:9, about 1600×900 |
+| Product cards, the four tiles under the slider, "From our mill" | `assets/products/*.jpg` (16 files) | upright 3:4, about 900×1200 |
+| Made to order | `assets/range/kerala-kasavu.jpg`, `assets/products/colour-jari.jpg`, `assets/range/colour-border.jpg`, `assets/products/gift-set.jpg` | upright 3:4 |
+| Our mill | `assets/brand/loom.jpg`, `assets/mill/checked.jpg`, `assets/mill/packing.jpg` | upright 3:4 |
+| New design banner | `assets/products/motif-mundu.jpg` | wide 2:1 |
+| Full-width picture ("Woven in Erode. Worn everywhere.") | `assets/mill/stock-room.jpg` | wide 16:9 |
+| Shop dhotis / Shop kasavu | `assets/range/jari-border.jpg`, `assets/brand/range.jpg` | 9:10 |
+
+Save your photo over the file of the same name and the site picks it up. Keep files under about 300 KB. Lay cloth on a plain, light surface near a window.
+
+A colour option can have its own photo, e.g. `{ name: "Gold kasavu", c: "gold", image: "assets/products/kasavu-mundu-gold.jpg" }` in `js/products.js`. To add a product, copy any block in `js/products.js` and change its text. Categories: `kerala`, `classic`, `jari`, `colour`, `readywear`, `sets`. A product tagged `"New design"` gets a badge on its card.
+
+### Video and photos of your own looms
+
+Put a video file (e.g. `assets/mill/looms.mp4`) in `millVideo` in `js/config.js` and it plays, muted, behind "Woven in Erode. Worn everywhere." A YouTube link adds a "Watch the looms" button there instead. Photos listed in `millPhotos` take the first places in the "From our mill" row.
+
+## 4. Receive enquiries straight in your inbox (optional, recommended)
+
+Without this, the form opens the buyer's own email app with the enquiry already filled in. That works, but some buyers never press send.
+
+For direct delivery, create a free form at https://formspree.io and paste its URL (e.g. `https://formspree.io/f/abcdwxyz`) into `formEndpoint` in `js/config.js`.
+
+## 5. Online
+
+The site is live on GitHub Pages: **https://parthiban-sivakumar.github.io/drape-shape/** (repository `parthiban-sivakumar/drape-shape`). Every push to `main` updates it within a minute or two.
+
+Until `email` in `js/config.js` holds a real address, the site hides every email link and sends enquiries and price-list requests by WhatsApp. Put your address in `email` (or set up `formEndpoint`, step 4) and the email buttons come back.
+
+**Your own domain (e.g. drapeshape.com):**
+1. In the repository on GitHub: Settings → Pages → Custom domain, enter `www.yourdomain.com` and save. Tick "Enforce HTTPS" once it is offered.
+2. At your domain registrar, add a `CNAME` record: host `www`, value `parthiban-sivakumar.github.io`. For the bare domain, add four `A` records for host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+3. Replace `https://parthiban-sivakumar.github.io/drape-shape/` with your domain in `index.html` (canonical, og:url, og:image and the JSON-LD block), `robots.txt` and `sitemap.xml`.
+
+## 6. Getting found by buyers worldwide
+
+A website works best when buyers are sent to it:
+
+- **Google Search Console:** add your domain and submit `sitemap.xml` so Google indexes the site.
+- **Google Business Profile:** your listing ("Sri Angalamman Textiles, Textile exporter", 156 East Street, Vettuva Palayam Rd) has **no phone number or website yet**. Claim it with "Own this business?", then add your phone and this website's address. Buyers who search your name will land straight on the site.
+- **B2B marketplaces:** IndiaMART, TradeIndia, ExportersIndia, Fibre2Fashion and Alibaba. Link each profile back to this site.
+- **WhatsApp Business:** set up a product catalogue and put the website link in your profile.
+- **Instagram and Facebook:** post loom videos, kasavu close-ups and festival collections (Onam, Pongal, Diwali), each with a link to the site.
+- **Export registrations:** an IEC code, plus RCMC membership with PDEXCIL (the Powerloom Development & Export Promotion Council), give access to buyer-seller meets and trade fairs.
+- **Plan for festival seasons:** Onam (Aug–Sep), Diwali, Pongal and wedding seasons drive diaspora demand. Update the site and contact buyers 2–3 months ahead.
+
+## Design
+
+The layout and behaviour follow a fashion storefront the owner chose: running line, sticky header with the name in the centre, slider, product shelves with tabs and arrows, category tiles, full-width pictures, and a dark footer. Nothing of that store's content is used.
+
+Everything you see follows the Drape Shape design system ("The idea"):
+- The name is always lowercase, "drape shape", in Newsreader 500, and its full stop is the turmeric dab (the `#i-dab` shape in `index.html`). Never set it in capitals, never recolour the dab, never replace it with a circle.
+- Colours: cotton white `#FFFFFF`, loom ink `#1C1A16` for all text, turmeric `#E39B12` only for the dab, unbleached `#F4F1EA`, woven gold `#BB8113` for woven borders only, secondary text `#6E675C`.
+- Type: Newsreader for the name, headlines and the story; Hanken Grotesk for everything else. Sentence case. Square buttons.
+
+The favicon is an ink square with the dab. Before registering the name, run a trademark search for "Drape Shape" in India and in your main export markets.
+
+## Preview locally
+
+```bash
+python3 -m http.server 5510
+```
+Then open http://localhost:5510

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parthiban-sivakumar.github.io/drape-shape/sitemap.xml
