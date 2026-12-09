@@ -674,3 +674,14 @@ ul, ol { margin: 0; padding: 0; }
   .print-spec .eyebrow, .print-spec .lead { display: none; }
   .print-spec .rp h1 { font-size: 28px; }
 }
+
+/* Market pages: a landscape photo with its credit */
+.rp-fig { margin: 0; }
+.rp-ph-wide { aspect-ratio: 3 / 2; }
+.ph-credit { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--sec); text-align: right; }
+.ph-credit a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 767px) {
+  .rp-hero .rp-fig { order: -1; margin: 0 calc(-1 * var(--m)); }
+  .rp-hero .rp-fig .rp-ph { margin: 0; aspect-ratio: 3 / 2; }
+  .ph-credit { padding: 0 var(--m); }
+}
