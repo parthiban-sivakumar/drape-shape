@@ -203,7 +203,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- New design ---------- */
 .banner { position: relative; margin-top: 60px; aspect-ratio: 2 / 1; overflow: hidden; background: var(--unbleached); }
-.banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
 .banner-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 8.5% var(--m) 0; text-align: center; color: var(--ink); background: radial-gradient(ellipse 44% 36% at 50% 33%, rgba(251, 249, 243, .82) 0%, rgba(251, 249, 243, .55) 55%, rgba(251, 249, 243, 0) 100%); }
 .banner-title { margin-top: 2px; font: 500 56px/64px var(--serif); letter-spacing: -0.025em; }
 .banner-sub { margin: 10px 0 26px; font: 400 16px/26px var(--sans); }
@@ -424,6 +424,7 @@ ul, ol { margin: 0; padding: 0; }
   .h2 { font-size: 36px; line-height: 44px; }
   .slide-copy { left: 45%; }
   .banner { aspect-ratio: 16 / 10; }
+  .banner img { object-position: center top; }
   .banner-copy { padding-top: 5%; }
   .tile-label { left: 6px; right: 6px; }
   .banner-title { font-size: 44px; line-height: 50px; }
