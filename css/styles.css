@@ -204,7 +204,7 @@ ul, ol { margin: 0; padding: 0; }
 /* ---------- New design ---------- */
 .banner { position: relative; margin-top: 60px; aspect-ratio: 2 / 1; overflow: hidden; background: var(--unbleached); }
 .banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-.banner-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 8.5% var(--m) 0; text-align: center; color: var(--ink); }
+.banner-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 8.5% var(--m) 0; text-align: center; color: var(--ink); background: radial-gradient(ellipse 44% 36% at 50% 33%, rgba(251, 249, 243, .82) 0%, rgba(251, 249, 243, .55) 55%, rgba(251, 249, 243, 0) 100%); }
 .banner-title { margin-top: 2px; font: 500 56px/64px var(--serif); letter-spacing: -0.025em; }
 .banner-sub { margin: 10px 0 26px; font: 400 16px/26px var(--sans); }
 
@@ -473,7 +473,7 @@ ul, ol { margin: 0; padding: 0; }
 
   .banner { aspect-ratio: 4 / 5; margin-top: 44px; }
   .banner img { object-position: center 70%; }
-  .banner-copy { padding-top: 12%; }
+  .banner-copy { padding-top: 12%; background: radial-gradient(ellipse 80% 30% at 50% 30%, rgba(251, 249, 243, .85) 0%, rgba(251, 249, 243, .6) 60%, rgba(251, 249, 243, 0) 100%); }
   .banner-title { font-size: 32px; line-height: 36px; }
   .banner-sub { font-size: 15px; line-height: 22px; margin-bottom: 20px; }
   .say { padding: 48px var(--m); }

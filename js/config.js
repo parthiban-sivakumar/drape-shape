@@ -28,9 +28,17 @@ window.SITE_CONFIG = {
 
   // Video and photos of your own looms, used when filled in: a video file plays behind "Woven in Erode", a YouTube link adds a "Watch the looms" button, and photos lead the "From our mill" row.
   // millVideo: a YouTube link (e.g. "https://youtu.be/xxxxxxxxxxx") or a file like "assets/mill/looms.mp4"
-  // millPhotos: a list of photo files, e.g. ["assets/mill/loom-1.jpg", "assets/mill/loom-2.jpg"]
+  // millPhotos: a list of photo files, e.g. ["assets/mill/loom-1.jpg", "assets/mill/loom-2.jpg"],
+  //   or { src, alt } pairs so each photo has its own description.
   millVideo: "",
-  millPhotos: [],
+  millPhotos: [
+    { src: "assets/mill/photos/peacock-motif.jpg", alt: "Cream dhoti with a gold kasavu border woven with peacock feathers" },
+    { src: "assets/mill/photos/kasavu-weave.jpg", alt: "Close-up of a woven gold and silver kasavu border" },
+    { src: "assets/mill/photos/jari-close.jpg", alt: "Close-up of gold jari stripes woven into white cotton" },
+    { src: "assets/mill/photos/gold-mesh.jpg", alt: "White dhoti with a gold mesh jari border" },
+    { src: "assets/mill/photos/gold-silver-stripe.jpg", alt: "White dhoti with gold and silver striped border" },
+    { src: "assets/mill/photos/silver-gold.jpg", alt: "White dhoti with a gold jari band edged in silver" }
+  ],
 
   // Optional registration numbers (shown in the footer only when filled in)
   gstin: "",

@@ -28,13 +28,15 @@
   var strip = q('[data-strip]');
   if (photos.length && strip) {
     var cells = strip.children;
-    photos.slice(0, cells.length).forEach(function (src, i) {
+    photos.slice(0, cells.length).forEach(function (photo, i) {
+      var src = typeof photo === 'string' ? photo : photo.src;
+      var alt = (typeof photo === 'string' ? '' : photo.alt) || 'Cloth from our mill in Nasiyanur, Erode';
       var a = document.createElement('a');
       a.className = 'strip-ph';
       a.href = src;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.innerHTML = '<img src="' + esc(src) + '" alt="Our mill in Nasiyanur, Erode" loading="lazy">';
+      a.innerHTML = '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">';
       strip.replaceChild(a, cells[i]);
     });
   }
