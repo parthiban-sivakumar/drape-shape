@@ -79,7 +79,7 @@ The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → dr
 - one `CNAME` record: `www` → `parthiban-sivakumar.github.io.`
 - Namecheap email forwarding (mail settings), left as it was
 
-Until `email` in `js/config.js` holds a real address, the site hides every email link and sends enquiries and price-list requests by WhatsApp. Put your address in `email` (or set up `formEndpoint`, step 4) and the email buttons come back.
+**Email:** the site shows **enquiry@drapeshape.com** (set in `js/config.js`). Namecheap forwards enquiry@, sales@ and info@drapeshape.com to the owner's Outlook inbox (Namecheap → Domain List → drapeshape.com → Redirect Email). Forwarding only receives: replies go out from the Outlook address unless Outlook is set up to send as the drapeshape.com address. If `email` is ever emptied or set to an @example.com placeholder, the site hides email links and sends enquiries by WhatsApp instead.
 
 ## 6. Getting found by buyers worldwide
 

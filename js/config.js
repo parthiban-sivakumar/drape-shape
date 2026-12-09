@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   whatsappNumber: "918610849174",
 
   // Where enquiries are emailed
-  email: "sales@example.com",
+  email: "enquiry@drapeshape.com",
 
   address: "156, East Street, Vettuva Palayam Road, Nasiyanur, Erode, Tamil Nadu 638107, India",
 
