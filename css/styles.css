@@ -394,6 +394,10 @@ ul, ol { margin: 0; padding: 0; }
 .quote-form .btn-ink { margin-top: 8px; }
 .form-status { margin-top: 12px; font-size: 14px; line-height: 20px; }
 .form-status:empty { display: none; }
+/* A form that is sending: locked and dimmed until the reply comes back */
+.is-sending, .is-sending * { cursor: progress; }
+.is-sending .field, .is-sending .news-type, .is-sending .news-field, .is-sending [data-wa-submit] { opacity: .5; }
+.is-sending [type="submit"].btn { opacity: .85; }
 .form-status.is-error { color: var(--error); }
 .form-status.is-success { color: var(--ok); }
 .form-note { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--sec); }

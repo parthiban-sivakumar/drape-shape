@@ -538,6 +538,25 @@
     });
   }
 
+  // While a form is sending: fields and buttons are locked and dimmed, the
+  // send button says what is happening, and repeat presses are ignored.
+  // Returns the function that unlocks it again.
+  function lockForm(f, label) {
+    var els = $$('input, select, textarea, button', f).filter(function (el) { return !el.disabled; });
+    var btn = $('[type="submit"]', f);
+    var oldLabel = btn ? btn.innerHTML : '';
+    els.forEach(function (el) { el.disabled = true; });
+    if (btn && label) btn.textContent = label;
+    f.classList.add('is-sending');
+    f.setAttribute('aria-busy', 'true');
+    return function () {
+      els.forEach(function (el) { el.disabled = false; });
+      if (btn && label) btn.innerHTML = oldLabel;
+      f.classList.remove('is-sending');
+      f.removeAttribute('aria-busy');
+    };
+  }
+
   /* ---------------------------------------------------------
      Quote form
      --------------------------------------------------------- */
@@ -598,11 +617,11 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (form.classList.contains('is-sending')) return;
     if (!validate()) return;
     var d = collect();
     var body = buildMessage(d);
     var subject = 'Enquiry from ' + d.name + (d.company ? ' (' + d.company + ')' : '') + ', ' + d.country;
-    var submitBtn = $('[type="submit"]', form);
 
     var openMail = function () {
       if (!EMAIL) { setStatus('Please send your enquiry on WhatsApp.', 'error'); return; }
@@ -612,8 +631,8 @@
 
     if (!C.formEndpoint) { openMail(); return; }
 
-    submitBtn.disabled = true;
-    setStatus('Sending your enquiry…');
+    var unlock = lockForm(form, 'Sending…');
+    setStatus('Sending your enquiry. This can take up to a minute.');
     sendForm({
       'Name': d.name,
       'Company': d.company,
@@ -629,13 +648,15 @@
       _subject: subject,
       _replyto: d.email
     }).then(function () {
+      unlock();
       setStatus('Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has been sent. We will reply within one working day.', 'success');
       form.reset();
       items = [];
       persist();
-    }).catch(function () {
+    }, function () {
+      unlock();
       openMail();
-    }).then(function () { submitBtn.disabled = false; });
+    });
   });
 
   // No email and no form service yet: WhatsApp becomes the one way to send.
@@ -669,6 +690,7 @@
     var pSay = function (msg, bad) { pStatus.textContent = msg; pStatus.classList.toggle('is-error', !!bad); };
     priceForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (priceForm.classList.contains('is-sending')) return;
       var kind = ($('input[name="kind"]:checked', priceForm) || {}).value || '';
       if (byWa) {
         window.open(waURL('Hello ' + BRAND + ', please send me your price list and new designs. I am ' + (/^[aeiou]/i.test(kind) ? 'an ' : 'a ') + kind.toLowerCase() + '.'), '_blank', 'noopener');
@@ -684,6 +706,7 @@
         pSay('Your email app should open with the request ready. Just press send.');
       };
       if (!C.formEndpoint) { mail(); return; }
+      var unlock = lockForm(priceForm);
       pSay('Sending…');
       sendForm({
         'Request': 'Please send the price list and new designs',
@@ -692,9 +715,13 @@
         _subject: subject,
         _replyto: email.value.trim()
       }).then(function () {
+        unlock();
         pSay('Thank you. We will email the price list within one working day.');
         priceForm.reset();
-      }).catch(mail);
+      }, function () {
+        unlock();
+        mail();
+      });
     });
   }
 
