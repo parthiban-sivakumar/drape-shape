@@ -519,6 +519,26 @@
   }
 
   /* ---------------------------------------------------------
+     Form service (FormSubmit). It answers 200 even when the form
+     still needs activating, so success is read from the reply.
+     --------------------------------------------------------- */
+  function sendForm(fields) {
+    var payload = { _template: 'table', _captcha: 'false' };
+    Object.keys(fields).forEach(function (k) { if (fields[k]) payload[k] = fields[k]; });
+    return fetch(C.formEndpoint, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Request failed');
+      return res.json().catch(function () { return {}; });
+    }).then(function (j) {
+      if (j && j.success !== undefined && String(j.success) !== 'true') throw new Error(j.message || 'Not sent');
+      return j;
+    });
+  }
+
+  /* ---------------------------------------------------------
      Quote form
      --------------------------------------------------------- */
   var form = $('#quote-form');
@@ -594,17 +614,21 @@
 
     submitBtn.disabled = true;
     setStatus('Sending your enquiry…');
-    var payload = {};
-    Object.keys(d).forEach(function (k) { payload[k] = d[k]; });
-    payload.enquiry_list = itemLines().join('\n');
-    payload._subject = subject;
-    payload._replyto = d.email;
-    fetch(C.formEndpoint, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('Request failed');
+    sendForm({
+      'Name': d.name,
+      'Company': d.company,
+      'Country': d.country,
+      'email': d.email,
+      'Phone / WhatsApp': d.phone,
+      'Buyer type': d.buyerType,
+      'Estimated quantity': d.quantity,
+      'Quote currency': d.currency,
+      'Products requested': itemLines().join('\n'),
+      'Products of interest': d.products,
+      'Message': d.message,
+      _subject: subject,
+      _replyto: d.email
+    }).then(function () {
       setStatus('Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has been sent. We will reply within one working day.', 'success');
       form.reset();
       items = [];
@@ -661,12 +685,13 @@
       };
       if (!C.formEndpoint) { mail(); return; }
       pSay('Sending…');
-      fetch(C.formEndpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.value.trim(), buyerType: kind, _subject: subject, _replyto: email.value.trim() })
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Request failed');
+      sendForm({
+        'Request': 'Please send the price list and new designs',
+        'Buyer type': kind,
+        'email': email.value.trim(),
+        _subject: subject,
+        _replyto: email.value.trim()
+      }).then(function () {
         pSay('Thank you. We will email the price list within one working day.');
         priceForm.reset();
       }).catch(mail);

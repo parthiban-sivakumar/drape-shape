@@ -36,8 +36,9 @@ window.SITE_CONFIG = {
   gstin: "",
   iec: "",
 
-  // Optional: a form service URL (e.g. https://formspree.io/f/xxxxxxx).
-  // When set, the enquiry form is delivered straight to your inbox.
-  // When empty, the form opens the visitor's email app with the enquiry ready to send.
-  formEndpoint: ""
+  // Form service that emails website enquiries and price-list requests to you.
+  // FormSubmit (free, no account): https://formsubmit.co/ajax/<your address>.
+  // The very first submission sends an "Activate form" email to that address;
+  // click it once. Empty it ("") and the form opens the visitor's email app instead.
+  formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com"
 };

@@ -79,7 +79,7 @@ The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → dr
 - one `CNAME` record: `www` → `parthiban-sivakumar.github.io.`
 - Namecheap email forwarding (mail settings), left as it was
 
-**Email:** the site shows **enquiry@drapeshape.com** (set in `js/config.js`). Namecheap forwards enquiry@, sales@ and info@drapeshape.com to the owner's Outlook inbox (Namecheap → Domain List → drapeshape.com → Redirect Email). Forwarding only receives: replies go out from the Outlook address unless Outlook is set up to send as the drapeshape.com address. If `email` is ever emptied or set to an @example.com placeholder, the site hides email links and sends enquiries by WhatsApp instead.
+**Email:** the site shows **enquiry@drapeshape.com** (set in `js/config.js`). Namecheap forwards enquiry@, sales@ and info@drapeshape.com to the owner's Outlook inbox (Namecheap → Domain List → drapeshape.com → Redirect Email). Forwarding only receives: replies go out from the Outlook address unless Outlook is set up to send as the drapeshape.com address. **Website forms:** the enquiry form and the footer price-list form send straight to enquiry@drapeshape.com through FormSubmit (free, no account; `formEndpoint` in `js/config.js`). FormSubmit activates once: its first submission sends an "Activate form" email, and the link in it must be clicked. Until then, or if FormSubmit is down, the form falls back to opening the visitor's email app. If `email` is ever emptied or set to an @example.com placeholder and `formEndpoint` is empty, the site hides email links and sends enquiries by WhatsApp instead.
 
 ## 6. Getting found by buyers worldwide
 
