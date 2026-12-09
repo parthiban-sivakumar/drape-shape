@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261210b">
+  <link rel="stylesheet" href="css/styles.css?v=20261210c">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Structured data for search engines. The FAQ part mirrors the "Questions" list in the buyers panel: change both together. -->
@@ -263,13 +263,13 @@
 
   <!-- Running line and header stay together at the top -->
   <div class="top">
-    <div class="promo" aria-label="Woven in Erode. Sample before every bulk order. 500 pieces a design. Shipped worldwide.">
+    <div class="promo" aria-label="Any cotton cloth, woven to order. Woven in Erode. Sample before every bulk order. 500 pieces a design. Shipped worldwide.">
       <div class="promo-track" aria-hidden="true">
         <div class="promo-set">
-          <span>Woven in Erode</span><span>No cut · No seam · No size</span><span>Sample before every bulk order</span><span>500 pieces a design</span><span>Shipped worldwide</span>
+          <span>Any cotton cloth, woven to order</span><span>Woven in Erode</span><span>No cut · No seam · No size</span><span>Sample before every bulk order</span><span>500 pieces a design</span><span>Shipped worldwide</span>
         </div>
         <div class="promo-set">
-          <span>Woven in Erode</span><span>No cut · No seam · No size</span><span>Sample before every bulk order</span><span>500 pieces a design</span><span>Shipped worldwide</span>
+          <span>Any cotton cloth, woven to order</span><span>Woven in Erode</span><span>No cut · No seam · No size</span><span>Sample before every bulk order</span><span>500 pieces a design</span><span>Shipped worldwide</span>
         </div>
       </div>
     </div>
@@ -302,14 +302,21 @@
     <!-- Slider -->
     <section class="hero" id="top" aria-roledescription="carousel" aria-label="Drape Shape">
       <div class="hero-track" data-hero-track>
-        <div class="slide" data-tone="ink" role="group" aria-roledescription="slide" aria-label="1 of 2">
-          <img src="assets/brand/hero.jpg" width="1376" height="768" alt="A folded white cotton dhoti with a dab of turmeric, beside a brass bowl of turmeric" fetchpriority="high">
+        <div class="slide slide-range" data-tone="ink" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <img src="assets/brand/hero-range.jpg" width="1344" height="756" alt="Folded cotton dhotis, kasavu, sarongs, hammam towels, tea towels, a roll of cotton fabric and saffron cloth on a linen table (AI-made picture)" fetchpriority="high">
           <div class="slide-copy slide-copy-top">
-            <h1 class="slide-h1"><span class="eyebrow">Cotton dhotis and kasavu from Erode, India</span> <span class="slide-title">We weave it straight. <em>You</em> give it shape.</span></h1>
+            <h1 class="slide-h1"><span class="eyebrow">Cotton and woven fabric from Erode, India</span> <span class="slide-title">Any cotton cloth, <em>woven to order.</em></span></h1>
+            <a class="btn btn-line" href="#weave">See what we weave</a>
+          </div>
+        </div>
+        <div class="slide" data-tone="ink" role="group" aria-roledescription="slide" aria-label="2 of 3">
+          <img src="assets/brand/hero.jpg" width="1376" height="768" alt="A folded white cotton dhoti with a dab of turmeric, beside a brass bowl of turmeric">
+          <div class="slide-copy slide-copy-top">
+            <p class="slide-h1"><span class="eyebrow">Cotton dhotis and kasavu from Erode, India</span> <span class="slide-title">We weave it straight. <em>You</em> give it shape.</span></p>
             <a class="btn btn-line" href="#shop">Shop the cloth</a>
           </div>
         </div>
-        <div class="slide" data-tone="light" role="group" aria-roledescription="slide" aria-label="2 of 2">
+        <div class="slide" data-tone="light" role="group" aria-roledescription="slide" aria-label="3 of 3">
           <img src="assets/brand/loom.jpg" width="928" height="1152" alt="Warp threads running into a powerloom at the mill" loading="lazy">
           <div class="slide-copy">
             <p class="eyebrow">Our mill in Nasiyanur</p>
@@ -321,6 +328,25 @@
       <button class="hero-arrow prev" type="button" aria-label="Previous slide" data-hero-prev><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
       <button class="hero-arrow next" type="button" aria-label="Next slide" data-hero-next><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
       <div class="hero-dots" data-hero-dots></div>
+    </section>
+
+    <!-- What we weave: one page for each range (pages are made by docs/tools/build_pages.py) -->
+    <section class="weave-sec wrap" id="weave" aria-labelledby="weave-title">
+      <h2 class="h2 h2-rule" id="weave-title">What we weave</h2>
+      <p class="weave-lead">Dhotis and kasavu are our speciality, and our looms weave much more. Choose a range, or tell us what you need.</p>
+      <div class="weave-row"><a class="cat weave-tile" href="/dhotis/"><span class="tile-ph"><img src="/assets/products/gold-jari.jpg" width="960" height="1200" alt="" loading="lazy"></span><span class="tile-label">Dhotis &amp; veshti</span><span class="tile-sub">Dhoti · veshti · panchakacham · temple dhoti</span></a><a class="cat weave-tile" href="/kasavu/"><span class="tile-ph"><img src="/assets/range/kerala-kasavu.jpg" width="800" height="1000" alt="" loading="lazy"></span><span class="tile-label">Kerala kasavu</span><span class="tile-sub">Kasavu mundu · set mundu · kasavu saree</span></a><a class="cat weave-tile" href="/sarongs-towels/"><span class="tile-ph"><img src="/assets/range/sarongs-towels.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Sarongs &amp; towels</span><span class="tile-sub">Sarong · kikoi · hammam towel · stole</span></a><a class="cat weave-tile" href="/tea-towels/"><span class="tile-ph"><img src="/assets/range/tea-towels.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Kitchen &amp; table</span><span class="tile-sub">Tea towel · napkin · table runner</span></a><a class="cat weave-tile" href="/cotton-fabric/"><span class="tile-ph"><img src="/assets/range/cotton-fabric.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Cotton fabric</span><span class="tile-sub">White · unbleached · muslin · mulmul · gauze</span></a><a class="cat weave-tile" href="/ihram-ceremony-cloth/"><span class="tile-ph"><img src="/assets/range/ceremony-cloth.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Ceremony cloth</span><span class="tile-sub">Ihram · monk robe cloth · pooja cloth</span></a></div>
+      <div class="anything">
+        <p class="anything-title">If it&rsquo;s woven in cotton, <em>we can weave it.</em></p>
+        <ul class="anything-list">
+          <li><a href="/dhotis/">Dhotis</a></li><li><a href="/dhotis/">Veshti</a></li><li><a href="/dhotis/">Panchakacham</a></li><li><a href="/kasavu/">Kasavu mundu</a></li><li><a href="/kasavu/">Set mundu</a></li><li><a href="/kasavu/">Kasavu sarees</a></li><li><a href="/sarongs-towels/">Sarongs</a></li><li><a href="/sarongs-towels/">Kikoi</a></li><li><a href="/sarongs-towels/">Hammam towels</a></li><li><a href="/sarongs-towels/">Stoles</a></li><li><a href="/tea-towels/">Tea towels</a></li><li><a href="/tea-towels/">Napkins</a></li><li><a href="/tea-towels/">Table runners</a></li><li><a href="/cotton-fabric/">Muslin</a></li><li><a href="/cotton-fabric/">Mulmul</a></li><li><a href="/cotton-fabric/">Voile</a></li><li><a href="/cotton-fabric/">Gauze</a></li><li><a href="/cotton-fabric/">Calico</a></li><li><a href="/ihram-ceremony-cloth/">Ihram</a></li><li><a href="/ihram-ceremony-cloth/">Robe cloth</a></li><li><a href="/ihram-ceremony-cloth/">Pooja cloth</a></li><li><a href="/ihram-ceremony-cloth/">Angavastram</a></li>
+        </ul>
+        <p class="anything-sub">Need something that isn&rsquo;t here? Send us a photo or a sample. We weave a sample first, in your size, colour, border and label.</p>
+        <div class="anything-btns">
+          <a class="btn btn-ink" href="#contact" data-prefill="I would like a quote for a cotton cloth that is not on your website: ">Ask for something else</a>
+          <a class="btn btn-line" data-link="whatsapp">WhatsApp a photo</a>
+        </div>
+      </div>
+      <p class="weave-links">For buyers in <a class="u" href="/markets/uk-ireland/">the UK &amp; Ireland</a>, <a class="u" href="/markets/gulf/">the Gulf</a>, <a class="u" href="/markets/australia-new-zealand/">Australia &amp; New Zealand</a> and <a class="u" href="/markets/usa-canada/">the USA &amp; Canada</a> · <a class="u" href="/labelling/">Labelled for your market</a> · <a class="u" href="/festival-calendar/">Order-by dates for 2027</a></p>
     </section>
 
     <!-- Four ranges -->
@@ -379,13 +405,6 @@
           <span class="tile-label">Your label</span>
         </a>
       </div>
-    </section>
-
-    <!-- What we weave: one page for each range (pages are made by docs/tools/build_pages.py) -->
-    <section class="weave-sec wrap" id="weave" aria-labelledby="weave-title">
-      <h2 class="h2 h2-rule" id="weave-title">What we weave</h2>
-      <div class="weave-row"><a class="cat weave-tile" href="/dhotis/"><span class="tile-ph"><img src="/assets/products/gold-jari.jpg" width="960" height="1200" alt="" loading="lazy"></span><span class="tile-label">Dhotis &amp; veshti</span><span class="tile-sub">Dhoti · veshti · panchakacham · temple dhoti</span></a><a class="cat weave-tile" href="/kasavu/"><span class="tile-ph"><img src="/assets/range/kerala-kasavu.jpg" width="800" height="1000" alt="" loading="lazy"></span><span class="tile-label">Kerala kasavu</span><span class="tile-sub">Kasavu mundu · set mundu · kasavu saree</span></a><a class="cat weave-tile" href="/sarongs-towels/"><span class="tile-ph"><img src="/assets/range/sarongs-towels.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Sarongs &amp; towels</span><span class="tile-sub">Sarong · kikoi · hammam towel · stole</span></a><a class="cat weave-tile" href="/tea-towels/"><span class="tile-ph"><img src="/assets/range/tea-towels.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Kitchen &amp; table</span><span class="tile-sub">Tea towel · napkin · table runner</span></a><a class="cat weave-tile" href="/cotton-fabric/"><span class="tile-ph"><img src="/assets/range/cotton-fabric.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Cotton fabric</span><span class="tile-sub">White · unbleached · muslin · mulmul · gauze</span></a><a class="cat weave-tile" href="/ihram-ceremony-cloth/"><span class="tile-ph"><img src="/assets/range/ceremony-cloth.jpg" width="799" height="1000" alt="" loading="lazy"></span><span class="tile-label">Ceremony cloth</span><span class="tile-sub">Ihram · monk robe cloth · pooja cloth</span></a></div>
-      <p class="weave-links">For buyers in <a class="u" href="/markets/uk-ireland/">the UK &amp; Ireland</a>, <a class="u" href="/markets/gulf/">the Gulf</a>, <a class="u" href="/markets/australia-new-zealand/">Australia &amp; New Zealand</a> and <a class="u" href="/markets/usa-canada/">the USA &amp; Canada</a> · <a class="u" href="/labelling/">Labelled for your market</a> · <a class="u" href="/festival-calendar/">Order-by dates for 2027</a></p>
     </section>
 
     <!-- Shelf 2 -->
@@ -503,7 +522,7 @@
         <button class="strip-ph" type="button" data-quick="premium-double"><img src="assets/products/premium-double.jpg" width="960" height="640" alt="Premium 2/100s double dhoti" loading="lazy"></button>
         <button class="strip-ph" type="button" data-quick="cream-half-white"><img src="assets/products/cream-half-white.jpg" width="1152" height="864" alt="Cream half-white dhoti" loading="lazy"></button>
       </div>
-      <p class="photo-note">Product photos show our own cloth. Some are restaged in a studio setting with AI from photos of our cloth, and designs we haven't photographed yet are shown as illustrations. The sarong, tea towel, fabric and ceremony cloth pictures in What we weave are AI-made, to show the kind of cloth we weave. Any piece can be woven with another border, width or length, and we send a physical sample before bulk.</p>
+      <p class="photo-note">Product photos show our own cloth. Some are restaged in a studio setting with AI from photos of our cloth, and designs we haven't photographed yet are shown as illustrations. The range picture at the top and the sarong, tea towel, fabric and ceremony cloth pictures in What we weave are AI-made, to show the kind of cloth we weave. Any piece can be woven with another border, width or length, and we send a physical sample before bulk.</p>
     </section>
   </main>
 
@@ -856,11 +875,11 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script src="js/config.js?v=20261210b"></script>
-  <script src="js/analytics.js?v=20261210b"></script>
-  <script src="js/products.js?v=20261210b"></script>
-  <script src="js/main.js?v=20261210b"></script>
-  <script src="js/motion.js?v=20261210b"></script>
-  <script src="js/loom.js?v=20261210b"></script>
+  <script src="js/config.js?v=20261210c"></script>
+  <script src="js/analytics.js?v=20261210c"></script>
+  <script src="js/products.js?v=20261210c"></script>
+  <script src="js/main.js?v=20261210c"></script>
+  <script src="js/motion.js?v=20261210c"></script>
+  <script src="js/loom.js?v=20261210c"></script>
 </body>
 </html>

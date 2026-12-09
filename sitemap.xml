@@ -4,6 +4,7 @@
   <url>
     <loc>https://drapeshape.com/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/brand/hero-range.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/brand/hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/brand/loom.jpg</image:loc></image:image>
     <image:image><image:loc>https://drapeshape.com/assets/brand/range.jpg</image:loc></image:image>
@@ -93,9 +94,11 @@
   <url>
     <loc>https://drapeshape.com/labelling/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/markets/labelling.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drapeshape.com/festival-calendar/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/markets/festival-calendar.jpg</image:loc></image:image>
   </url>
 </urlset>
