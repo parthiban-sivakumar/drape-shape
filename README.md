@@ -83,6 +83,15 @@ The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → dr
 
 ## 6. Getting found by buyers worldwide
 
+**What the site already tells search engines** (all in the `<head>` of `index.html`):
+- **Title and description:** what Google shows in results. The title leads with what buyers search ("Cotton dhoti and kasavu mundu manufacturer, Erode"), then the brand.
+- **Share preview:** `assets/brand/share.jpg` (1200 x 630) is the picture shown when the link is shared on WhatsApp, LinkedIn, Facebook or X.
+- **Structured data** (the `application/ld+json` block): the business name, legal name, address, phone, email, hours and logo, the site name "Drape Shape", and the "Questions" from the buyers panel. If you change those questions, change them in both places.
+- **Main heading:** "Cotton dhotis and kasavu from Erode, India" sits above the tagline as part of the page's one H1.
+- **`sitemap.xml`:** the page plus every product and mill photo, so they can appear in Google Images. Update `<lastmod>` when you change the site.
+
+Check them after any change with Google's Rich Results Test (search.google.com/test/rich-results) and a share-preview checker such as opengraph.xyz.
+
 A website works best when buyers are sent to it:
 
 - **Google Search Console:** add your domain and submit `sitemap.xml` so Google indexes the site.

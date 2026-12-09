@@ -1,8 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drapeshape.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://drapeshape.com/assets/brand/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/brand/loom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/brand/range.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/mill/checked.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/mill/packing.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/mill/stock-room.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/range/colour-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/range/jari-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/range/kerala-kasavu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/classic-white.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/colour-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/colour-jari.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/cream-half-white.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/devotional-colour.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/gift-set.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/gold-jari.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/karrikkan-dhoti.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/kasavu-dhoti.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/kasavu-mundu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/kasavu-saree.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/kids-dhoti.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/motif-mundu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/panchakacham.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/premium-double.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drapeshape.com/assets/products/velcro-ready-wear.jpg</image:loc></image:image>
   </url>
 </urlset>
