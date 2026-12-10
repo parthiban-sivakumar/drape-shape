@@ -31,7 +31,7 @@
     return 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
   }
   var track = function (name, params) { if (window.dsTrack) window.dsTrack(name, params); };
-  var defaultWaText = 'Hello ' + BRAND + ', I found your website and would like to know more about your cotton dhotis.';
+  var defaultWaText = 'Hello ' + BRAND + ', I found your website and would like to know more about your cotton cloth.';
 
   function bindConfig() {
     $$('[data-config]').forEach(function (el) {
