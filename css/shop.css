@@ -1,0 +1,44 @@
+/* Festival shop (/shop/): only this page loads this file. */
+.shop-dates { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.shop-dates li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 22px; color: var(--sec); }
+.shop-dates b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+.shop-page .rp-hero .rp-ph { aspect-ratio: 4 / 3; }
+
+.offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.offer { padding: 24px 20px; background: var(--unbleached); border-top: 3px solid var(--gold); }
+.offer-big { font: 500 26px/32px var(--serif); letter-spacing: -0.02em; margin-bottom: 8px; }
+.offer p:not(.offer-big) { font-size: 15px; line-height: 22px; color: var(--sec); }
+
+.shop-sub { margin-top: 14px; font-size: 16px; line-height: 24px; color: var(--sec); max-width: 640px; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 16px; margin-top: 28px; }
+.shop-card { display: flex; flex-direction: column; }
+.shop-ph { aspect-ratio: 4 / 3; overflow: hidden; background: var(--unbleached); }
+.shop-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-card h3 { margin-top: 14px; font: 500 18px/24px var(--serif); letter-spacing: -0.015em; }
+.shop-desc { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--sec); }
+.shop-spec { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--sec); }
+.shop-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
+.shop-price { font-size: 13px; line-height: 18px; }
+
+.shop-insta { margin-top: 72px; padding: 48px 40px; background: var(--unbleached); }
+.shop-insta > h2 { border-bottom-color: var(--line-2); }
+.insta-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: st; }
+.insta-steps li { counter-increment: st; border-top: 3px solid var(--gold); padding-top: 16px; font-size: 15px; line-height: 22px; color: var(--sec); }
+.insta-steps li::before { content: counter(st); display: block; font: 500 30px/1 var(--serif); color: var(--ink); margin-bottom: 10px; }
+.insta-steps b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+
+.shop-terms { max-width: 860px; margin-top: 8px; }
+.shop-terms > div { grid-template-columns: 120px minmax(0, 1fr); }
+
+@media (max-width: 1023px) {
+  .offers, .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insta-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .shop-page .sub-nav { display: none; }
+  .offers { grid-template-columns: minmax(0, 1fr); }
+  .shop-grid { gap: 28px 12px; }
+  .shop-row .btn { width: 100%; justify-content: center; }
+  .shop-insta { padding: 32px 20px; }
+  .shop-terms > div { grid-template-columns: 90px minmax(0, 1fr); }
+}
