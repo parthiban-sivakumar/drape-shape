@@ -100,7 +100,7 @@
       el.addEventListener('click', function () { show(); var a = bar.querySelector('[data-cookie="yes"]'); if (a) a.focus(); });
     });
 
-    // Taps on WhatsApp, call and email links, wherever they are on the page.
+    // Taps on WhatsApp, call, email and catalogue links, wherever they are on the page.
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href]');
       if (!a) return;
@@ -109,6 +109,7 @@
       if (/^https:\/\/wa\.me\//.test(href)) window.dsTrack('whatsapp_click', { link_location: place });
       else if (/^tel:/.test(href)) window.dsTrack('phone_click', { link_location: place });
       else if (/^mailto:/.test(href)) window.dsTrack('email_click', { link_location: place });
+      else if (/\.pdf$/.test(href)) window.dsTrack('catalogue_download', { link_location: place });
     }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
