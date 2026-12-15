@@ -50,6 +50,12 @@ window.SITE_CONFIG = {
   // click it once. Empty it ("") and the form opens the visitor's email app instead.
   formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com",
 
+  // Google Apps Script web app (docs/tools/apps-script): emails each enquiry to you, emails the
+  // customer a thank-you with the brochure and product catalogue attached, and keeps a Google Sheet.
+  // Paste its Web app URL here ("https://script.google.com/macros/s/.../exec"). If it is empty or fails,
+  // the forms use formEndpoint (FormSubmit) instead, so no enquiry is lost.
+  enquiryScript: "https://script.google.com/macros/s/AKfycbxuXm6DR1HxE7NhuL6UK1pnD6xpFAF5vQnn-SQrreUB2Aw6wadktFINESTeKZEFw5w/exec",
+
   // NOT USED at present. Text for a thank-you email to visitors. FormSubmit sends one (_autoresponse)
   // only for forms sent through its own page, and that page answered "500 Server Error" on 15 Dec 2026,
   // so the forms send in the background again and /thank-you/ offers the two PDFs instead.

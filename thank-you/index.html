@@ -66,8 +66,13 @@
   <script>
     // After an enquiry, empty the enquiry list it was sent from (js/main.js keeps it under this key).
     (function () {
-      var form = new URLSearchParams(location.search).get('form');
+      var q = new URLSearchParams(location.search), form = q.get('form');
       if (form === 'enquiry') { try { localStorage.removeItem('sat-enquiry-v1'); } catch (e) {} }
+      if (q.get('mail') === '1') {
+        document.querySelector('[data-ty-lead]').textContent = (form === 'price' ? 'We will email you our price list within one working day. ' : 'We reply within one working day. ') +
+          'We have also emailed you a thank-you with our brochure and product catalogue attached. If it isn’t in your inbox in a few minutes, please look in your spam folder. You can also download them here.';
+        return;
+      }
       if (form === 'price') {
         document.querySelector('[data-ty-lead]').textContent = 'We will email you our price list within one working day. While you wait, download our brochure and product catalogue.';
       }
@@ -105,7 +110,7 @@
     </div>
   </footer>
 
-  <script src="/js/config.js?v=20261215a"></script>
+  <script src="/js/config.js?v=20261216a"></script>
   <script src="/js/analytics.js?v=20261210e"></script>
   <script src="/js/range.js?v=20261210e"></script>
 </body>

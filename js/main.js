@@ -554,7 +554,21 @@
       return j;
     });
   }
-  function thanks(kind) { location.href = '/thank-you/?form=' + kind; }
+  function thanks(kind, mailed) { location.href = '/thank-you/?form=' + kind + (mailed ? '&mail=1' : ''); }
+
+  // First choice: our Google Apps Script (it also emails the customer a thank-you with both PDFs).
+  // Sent as plain text so the browser needs no pre-check. If it is not set up or fails, FormSubmit sends.
+  function sendScript(data) {
+    if (!C.enquiryScript) return Promise.reject(new Error('No script'));
+    return fetch(C.enquiryScript, { method: 'POST', body: JSON.stringify(data) })
+      .then(function (res) { return res.json(); })
+      .then(function (j) { if (!j || String(j.success) !== 'true') throw new Error((j && j.message) || 'Not sent'); return j; });
+  }
+  function send(scriptData, formData) {
+    return sendScript(scriptData).then(function () { return true; }, function () {
+      return sendForm(formData).then(function () { return false; });
+    });
+  }
 
   // While a form is sending: fields and buttons are locked and dimmed, the
   // send button says what is happening, and repeat presses are ignored.
@@ -651,7 +665,11 @@
 
     var unlock = lockForm(form, 'Sending…');
     setStatus('Sending your enquiry. This can take up to a minute.');
-    sendForm({
+    send({
+      kind: 'enquiry', name: d.name, company: d.company, country: d.country, email: d.email, phone: d.phone,
+      buyerType: d.buyerType, quantity: d.quantity, currency: d.currency, items: itemLines().join('\n'),
+      products: d.products, message: d.message
+    }, {
       'Name': d.name,
       'Company': d.company,
       'Country': d.country,
@@ -665,11 +683,11 @@
       'Message': d.message,
       _subject: subject,
       _replyto: d.email
-    }).then(function () {
+    }).then(function (mailed) {
       track('generate_lead', { form_name: 'enquiry', buyer_type: d.buyerType || '', products_in_list: items.length });
       items = [];
       persist();
-      thanks('enquiry');
+      thanks('enquiry', mailed);
     }, function () {
       unlock();
       openMail();
@@ -726,15 +744,15 @@
       if (!C.formEndpoint) { mail(); return; }
       var unlock = lockForm(priceForm);
       pSay('Sending…');
-      sendForm({
+      send({ kind: 'price', email: email.value.trim(), buyerType: kind, message: 'Please send the price list and new designs' }, {
         'Request': 'Please send the price list and new designs',
         'Buyer type': kind,
         'email': email.value.trim(),
         _subject: subject,
         _replyto: email.value.trim()
-      }).then(function () {
+      }).then(function (mailed) {
         track('generate_lead', { form_name: 'price_list', buyer_type: kind });
-        thanks('price');
+        thanks('price', mailed);
       }, function () {
         unlock();
         mail();
