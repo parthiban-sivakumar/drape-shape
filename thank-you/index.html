@@ -49,7 +49,7 @@
       <div class="rp-copy">
         <p class="eyebrow">Thank you</p>
         <h1 data-ty-title>Your message is with us.</h1>
-        <p class="lead" data-ty-lead>We reply within one working day. We have also emailed you a copy, with links to our brochure and product catalogue. If it isn't in your inbox in a few minutes, please look in your spam folder.</p>
+        <p class="lead" data-ty-lead>We reply within one working day. While you wait, download our brochure and product catalogue.</p>
         <div class="ty-docs">
           <div class="ty-doc"><img src="/assets/brand/hero.jpg" alt=""><div><h2>Brochure</h2><p>What we weave, how we work, and the labels for your market. 13 pages.</p>
             <a class="btn btn-ink btn-s" href="/drape-shape-catalogue.pdf" target="_blank" rel="noopener">Download (PDF)</a></div></div>
@@ -69,7 +69,7 @@
       var form = new URLSearchParams(location.search).get('form');
       if (form === 'enquiry') { try { localStorage.removeItem('sat-enquiry-v1'); } catch (e) {} }
       if (form === 'price') {
-        document.querySelector('[data-ty-lead]').textContent = 'We will email you our price list within one working day. We have also emailed you a copy of your request, with links to our brochure and product catalogue. If it isn\u2019t in your inbox in a few minutes, please look in your spam folder.';
+        document.querySelector('[data-ty-lead]').textContent = 'We will email you our price list within one working day. While you wait, download our brochure and product catalogue.';
       }
     })();
   </script>

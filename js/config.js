@@ -50,9 +50,9 @@ window.SITE_CONFIG = {
   // click it once. Empty it ("") and the form opens the visitor's email app instead.
   formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com",
 
-  // The thank-you email FormSubmit sends to everyone who sends a form with their email address,
-  // with a copy of what they sent. It works only with FormSubmit's "I'm not a robot" check, so the
-  // forms send through FormSubmit's page and then come back to /thank-you/. Empty it ("") to send no email.
+  // NOT USED at present. Text for a thank-you email to visitors. FormSubmit sends one (_autoresponse)
+  // only for forms sent through its own page, and that page answered "500 Server Error" on 15 Dec 2026,
+  // so the forms send in the background again and /thank-you/ offers the two PDFs instead.
   autoReply:
     "Thank you for your enquiry to Drape Shape (Sri Angalamman Textiles, Nasiyanur, Erode, India). " +
     "We have received it and will reply with prices and sample details within one working day.\n\n" +
