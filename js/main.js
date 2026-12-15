@@ -532,23 +532,33 @@
   }
 
   /* ---------------------------------------------------------
-     Form service (FormSubmit). It answers 200 even when the form
-     still needs activating, so success is read from the reply.
+     Form service (FormSubmit). The form is sent through FormSubmit's
+     own page, which asks "I'm not a robot" and then emails the visitor
+     the thank-you message (C.autoReply, with links to the brochure and
+     product catalogue). FormSubmit only sends that email for forms sent
+     this way, not for background (AJAX) sends. Afterwards it brings the
+     visitor back to /thank-you/.
      --------------------------------------------------------- */
-  function sendForm(fields) {
-    var payload = { _template: 'table', _captcha: 'false' };
-    Object.keys(fields).forEach(function (k) { if (fields[k]) payload[k] = fields[k]; });
-    return fetch(C.formEndpoint, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('Request failed');
-      return res.json().catch(function () { return {}; });
-    }).then(function (j) {
-      if (j && j.success !== undefined && String(j.success) !== 'true') throw new Error(j.message || 'Not sent');
-      return j;
+  // Coming back with the browser's Back button from FormSubmit's page shows the page as it was left,
+  // with the form still locked: load it fresh instead (the enquiry list is kept).
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
+  function postForm(fields, kind) {
+    var f = document.createElement('form');
+    f.method = 'POST';
+    f.action = C.formEndpoint.replace('/ajax/', '/');
+    f.hidden = true;
+    var all = { _template: 'table', _next: location.origin + '/thank-you/?form=' + kind };
+    if (C.autoReply) all._autoresponse = C.autoReply;
+    Object.keys(fields).forEach(function (k) { if (fields[k]) all[k] = fields[k]; });
+    Object.keys(all).forEach(function (k) {
+      var el = document.createElement(all[k].indexOf('\n') > -1 ? 'textarea' : 'input');
+      el.name = k;
+      el.value = all[k];
+      f.appendChild(el);
     });
+    document.body.appendChild(f);
+    f.submit();
   }
 
   // While a form is sending: fields and buttons are locked and dimmed, the
@@ -644,9 +654,10 @@
 
     if (!C.formEndpoint) { openMail(); return; }
 
-    var unlock = lockForm(form, 'Sending…');
-    setStatus('Sending your enquiry. This can take up to a minute.');
-    sendForm({
+    lockForm(form, 'Sending…');
+    setStatus('Sending your enquiry. A quick "I\'m not a robot" check comes next, then we email you our brochure and product catalogue.');
+    track('generate_lead', { form_name: 'enquiry', buyer_type: d.buyerType || '', products_in_list: items.length });
+    postForm({
       'Name': d.name,
       'Company': d.company,
       'Country': d.country,
@@ -660,17 +671,7 @@
       'Message': d.message,
       _subject: subject,
       _replyto: d.email
-    }).then(function () {
-      unlock();
-      setStatus('Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has been sent. We will reply within one working day.', 'success');
-      track('generate_lead', { form_name: 'enquiry', buyer_type: d.buyerType || '', products_in_list: items.length });
-      form.reset();
-      items = [];
-      persist();
-    }, function () {
-      unlock();
-      openMail();
-    });
+    }, 'enquiry');
   });
 
   // No email and no form service yet: WhatsApp becomes the one way to send.
@@ -721,23 +722,16 @@
         pSay('Your email app should open with the request ready. Just press send.');
       };
       if (!C.formEndpoint) { mail(); return; }
-      var unlock = lockForm(priceForm);
-      pSay('Sending…');
-      sendForm({
+      lockForm(priceForm);
+      pSay('Sending… A quick "I\'m not a robot" check comes next.');
+      track('generate_lead', { form_name: 'price_list', buyer_type: kind });
+      postForm({
         'Request': 'Please send the price list and new designs',
         'Buyer type': kind,
         'email': email.value.trim(),
         _subject: subject,
         _replyto: email.value.trim()
-      }).then(function () {
-        unlock();
-        pSay('Thank you. We will email the price list within one working day.');
-        track('generate_lead', { form_name: 'price_list', buyer_type: kind });
-        priceForm.reset();
-      }, function () {
-        unlock();
-        mail();
-      });
+      }, 'price');
     });
   }
 

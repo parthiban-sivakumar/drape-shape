@@ -50,6 +50,17 @@ window.SITE_CONFIG = {
   // click it once. Empty it ("") and the form opens the visitor's email app instead.
   formEndpoint: "https://formsubmit.co/ajax/enquiry@drapeshape.com",
 
+  // The thank-you email FormSubmit sends to everyone who sends a form with their email address,
+  // with a copy of what they sent. It works only with FormSubmit's "I'm not a robot" check, so the
+  // forms send through FormSubmit's page and then come back to /thank-you/. Empty it ("") to send no email.
+  autoReply:
+    "Thank you for your enquiry to Drape Shape (Sri Angalamman Textiles, Nasiyanur, Erode, India). " +
+    "We have received it and will reply with prices and sample details within one working day.\n\n" +
+    "Our brochure: https://drapeshape.com/drape-shape-catalogue.pdf\n" +
+    "Our product catalogue, with product codes: https://drapeshape.com/drape-shape-product-catalogue.pdf\n\n" +
+    "Please quote the product codes (for example DS-D04) when you reply. For a faster answer, WhatsApp us on +91 86108 49174.\n\n" +
+    "Drape Shape · Cotton woven to order in Erode, India · https://drapeshape.com",
+
   // Google Analytics measurement ID ("G-…"). Visitors see a cookie notice, and
   // Analytics loads only for those who tap Accept. Empty it ("") to switch off.
   gaId: "G-LN40DX2S13"
