@@ -23,7 +23,18 @@
 .dz-main { margin: 0; }
 .dz-main img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: contain; background: var(--unbleached); }
 .dz-main img.is-border { object-fit: cover; }
-.dz-main figcaption { margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--sec); }
+.dz-zoom { position: relative; overflow: hidden; background: var(--unbleached); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.dz-zoom.has-zoom { cursor: zoom-in; }
+.dz-zoom.is-max { cursor: zoom-out; }
+.dz-zoom.is-pan { touch-action: none; }
+.dz-zoom img { transition: transform .2s ease-out; will-change: transform; }
+.dz-badge { position: absolute; top: 12px; right: 12px; padding: 3px 9px; background: rgba(28, 26, 22, .78); color: var(--white); font: 500 12px/18px var(--sans); pointer-events: none; }
+.dz-main figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--sec); }
+.dz-tools { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; }
+.dz-levels { display: inline-flex; border: 1px solid var(--line-2); }
+.dz-levels button { min-width: 38px; height: 30px; padding: 0 8px; text-align: center; font: 500 13px/20px var(--sans); color: var(--ink); }
+.dz-levels button + button { border-left: 1px solid var(--line-2); }
+.dz-levels button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
 .dz-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .dz-thumb img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; background: var(--unbleached); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s; }
 .dz-thumb[aria-current="true"] img { outline-color: var(--ink); }
@@ -62,9 +73,11 @@
   .dz-chip { flex: none; height: 44px; }
   .dz-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .dz-info { position: static; }
+  .dz-levels button { min-width: 48px; height: 44px; }
+  .dz-hint { display: none; }
   .dz-thumbs { gap: 8px; }
   .dz-thumb span { font-size: 11px; line-height: 14px; }
   .dz-pn { grid-template-columns: 1fr 1fr; margin-top: 44px; font-size: 16px; }
   .dz-pn .dz-all { grid-column: 1 / -1; grid-row: 2; text-align: center; padding: 10px 0; }
 }
-@media (prefers-reduced-motion: reduce) { .dz-ph .dz-alt, .dz-chip, .dz-thumb img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dz-ph .dz-alt, .dz-chip, .dz-thumb img, .dz-zoom img { transition: none; } }
