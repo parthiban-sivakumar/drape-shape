@@ -120,8 +120,22 @@
   .pg-cards, .pg-cards.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg-fact-row { gap: 32px; }
   .pg-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pg-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg .pg-strip h3 { font-size: 16px; line-height: 21px; }
   .pg-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) and (max-width: 1365px) { .pg-cover .pg-lead { max-width: 380px; } }   /* small laptops: the words stay clear of the people */
+/* Tablets (upright or sideways, up to a large iPad) and phones: the opening photo sits above the words, so no one in it is cut off or shaded */
+@media (max-width: 1199px) {
+  .pg-cover { display: block; height: auto; background: none; }
+  .pg-cover > img { position: static; height: auto; aspect-ratio: 16 / 9; }
+  .pg-cover::after { display: none; }
+  .pg-copy { width: auto; max-width: 640px; padding: 40px 0 0; color: var(--ink); }
+  .pg .pg-copy .kicker { color: var(--sec); }
+  .pg-lead { color: var(--sec); }
+  .pg-copy .btn-gold:hover { background: #4A372E; border-color: #4A372E; color: var(--white); }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .pg-cover > img { object-position: 50% 50% !important; }   /* wide crop: the middle of each photo */
 }
 @media (max-width: 767px) {
   .rp-page .crumbs { padding: 14px var(--m); }
