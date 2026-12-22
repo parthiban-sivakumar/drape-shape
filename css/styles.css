@@ -408,6 +408,15 @@ ul, ol { margin: 0; padding: 0; }
 .sub-nav a:hover { text-decoration: underline; }
 .sub-side { display: flex; justify-content: flex-end; align-items: center; gap: 32px; }
 .sub-top > .btn { justify-self: end; }
+.sub-menu-btn { display: none; }
+.menu-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 1023px) {
+  /* Phones and tablets: the menu button opens every page, as on the home page */
+  .sub-top.sub-top { grid-template-columns: auto 1fr auto; }
+  .sub-menu-btn { display: inline-grid; grid-column: 1; grid-row: 1; margin-right: 12px; }
+  .sub-top > .logo { grid-column: 2; grid-row: 1; justify-self: start; }
+  .sub-top > .sub-side { grid-column: 3; grid-row: 1; }
+}
 .sub-ask { padding-bottom: 5px; border-bottom: 1px solid var(--ink); }
 .sub-ask:hover { border-color: var(--gold); }
 .crumbs { max-width: 1440px; margin: 0 auto; padding: 24px var(--m) 0; font-size: 13px; line-height: 20px; color: var(--sec); }
