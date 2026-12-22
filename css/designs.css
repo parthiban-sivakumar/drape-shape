@@ -57,7 +57,7 @@
 .dz-weave { padding-top: 96px; }
 .dz-weave .pg-ph { aspect-ratio: 21 / 9; }
 .dz-weave p { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--sec); }
-.dz-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 20px/26px var(--serif); }
+.dz-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 20px/26px var(--serif); letter-spacing: -.02em; }
 .dz-pn span { display: block; margin-bottom: 4px; font: 500 11px/16px var(--sans); letter-spacing: 1.1px; text-transform: uppercase; color: var(--sec); }
 .dz-pn a:last-child { text-align: right; }
 .dz-pn a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }

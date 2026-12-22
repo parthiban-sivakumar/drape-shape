@@ -3,8 +3,8 @@
 .pg { overflow-x: clip; }
 .pg-in { max-width: 1440px; margin: 0 auto; padding: 0 var(--m); }
 .rp-page .crumbs { padding-bottom: 20px; font: 500 11px/16px var(--sans); letter-spacing: 1.1px; text-transform: uppercase; }
-.pg h1, .pg h2 { font: 300 40px/1.15 var(--serif); letter-spacing: 0; text-wrap: balance; }
-.pg h3 { font: 400 22px/28px var(--serif); letter-spacing: 0; }
+.pg h1, .pg h2 { font: 500 40px/1.15 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.pg h3 { font: 500 22px/28px var(--serif); letter-spacing: -.02em; }
 .pg .kicker { margin: 0; }
 .pg-link { display: inline-block; padding-bottom: 4px; border-bottom: 1px solid currentColor; font: 500 12px/16px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; transition: border-color .2s; }
 .pg-link:hover { border-color: var(--gold); }
@@ -58,7 +58,7 @@
 .pg-ask { grid-template-columns: 5fr 7fr; align-items: start; }
 .pg-ask .pg-ph { aspect-ratio: 4 / 5; }
 .pg .faq-list { margin-top: 32px; }
-.pg .faq-list summary { padding: 18px 40px 18px 0; font: 400 20px/28px var(--serif); }
+.pg .faq-list summary { padding: 18px 40px 18px 0; font: 500 20px/28px var(--serif); letter-spacing: -.02em; }
 .pg .faq-list summary::after { top: 20px; }
 .pg .faq-list details p { max-width: 600px; margin-bottom: 22px; font-size: 15px; line-height: 24px; }
 .pg-links { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; }
@@ -89,7 +89,7 @@
 .pg-tall { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--unbleached); color: var(--white); }
 .pg-tall img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
 .pg-tall::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(rgba(37, 25, 19, 0), rgba(37, 25, 19, .78)); }
-.pg-tall span { position: absolute; z-index: 1; left: 24px; right: 16px; bottom: 20px; font: 400 23px/28px var(--serif); }
+.pg-tall span { position: absolute; z-index: 1; left: 24px; right: 16px; bottom: 20px; font: 500 23px/28px var(--serif); letter-spacing: -.02em; }
 .pg-five .pg-tall span { left: 18px; bottom: 16px; font-size: 19px; line-height: 24px; }
 
 /* The calendar */

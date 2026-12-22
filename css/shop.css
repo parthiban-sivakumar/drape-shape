@@ -21,7 +21,7 @@
 
 .insta-steps { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: st; border-top: 1px solid var(--line); }
 .insta-steps li { counter-increment: st; position: relative; padding: 18px 0 18px 48px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 23px; color: var(--sec); }
-.insta-steps li::before { content: counter(st); position: absolute; left: 0; top: 16px; font: 300 28px/1 var(--serif); color: var(--ink); }
+.insta-steps li::before { content: counter(st); position: absolute; left: 0; top: 16px; font: 500 28px/1 var(--serif); letter-spacing: -.02em; color: var(--ink); }
 .insta-steps b { color: var(--ink); font-weight: 500; }
 
 @media (max-width: 1100px) {
