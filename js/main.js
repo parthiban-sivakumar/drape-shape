@@ -90,6 +90,10 @@
     var src = imageOf(p, idx);
     return src ? '<img src="' + esc(src) + '" alt="' + (decorative ? '' : esc(p.name)) + '" loading="lazy">' : '';
   }
+  // On the shelf a product can show the cloth worn (p.worn); the quick view keeps the product photo
+  function cardImg(p, idx) {
+    return p.worn ? '<img src="' + esc(p.worn) + '" alt="' + esc(p.name) + ', worn" loading="lazy">' : img(p, idx);
+  }
   function spec(p, n) { return p.specs && p.specs[n] ? p.specs[n][1] : ''; }
   function size(p) {
     var s = (p.specs || []).filter(function (x) { return /size|length/i.test(x[0]); })[0];
@@ -118,7 +122,7 @@
     var badge = p.tag === 'New design' ? '<span class="pc-badge">New design</span>' : '';
     return '<article class="pcard" id="p-' + esc(p.id) + '" data-product="' + esc(p.id) + '">' +
       '<div class="pc-media">' +
-        '<button class="pc-open" type="button" data-quick="' + esc(p.id) + '" aria-label="Quick view, ' + esc(p.name) + '">' + img(p, idx) + '</button>' +
+        '<button class="pc-open" type="button" data-quick="' + esc(p.id) + '" aria-label="Quick view, ' + esc(p.name) + '">' + cardImg(p, idx) + '</button>' +
         badge +
         '<button class="pc-add" type="button" data-add>' + ICON('plus') + '<span>Add to enquiry</span></button>' +
       '</div>' +
@@ -136,9 +140,9 @@
     if (!p) return;
     var idx = selected[p.id] || 0;
     var media = $('.pc-open', card);
-    var want = imageOf(p, idx);
+    var want = p.worn || imageOf(p, idx);
     var im = $('img', media);
-    if (want && (!im || im.getAttribute('src') !== want)) media.innerHTML = img(p, idx);
+    if (want && (!im || im.getAttribute('src') !== want)) media.innerHTML = cardImg(p, idx);
     $$('[data-dot]', card).forEach(function (d) {
       var on = +d.dataset.dot === idx;
       d.setAttribute('aria-checked', String(on));

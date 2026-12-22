@@ -6,11 +6,13 @@ It's a plain HTML/CSS/JS site, so there's nothing to install or build. It can be
 
 ```
 index.html          the page
-css/styles.css      design and layout
+css/styles.css      the look every page shares: colours, letters, header, buttons, footer
+css/home.css        the home page sections
+css/pages.css       the page layouts of every other page (ranges, markets, buyers, shop, designs)
 js/config.js        ← YOUR CONTACT DETAILS (edit this first)
 js/products.js      ← YOUR PRODUCT CATALOGUE
 js/main.js          shelves, quick view, enquiry list, side panels, forms
-js/motion.js        the slider at the top and the running line above the header
+js/motion.js        not used now (it moved the old running line)
 js/loom.js          shows your own loom video and photos once you add them
 assets/logo/        the official logo files (header, footer, search engines)
 assets/icons/       browser tab and phone home-screen icons
@@ -44,17 +46,19 @@ These are sensible defaults. Change them in `index.html` so they match how you a
 
 ## 3. Replace the sample photos with your own (most important for overseas buyers)
 
-All the pictures on the site were generated with AI image tools to show the kind of goods you make. None of them were taken at your unit. The site says so in plain words in a note under "From our mill". Keep that note until the pictures are your own: buyers who order from a photo expect to receive what it shows.
+Most pictures on the site were generated with AI image tools to show the kind of goods you make. The borders under "Fresh from the loom" are photos of your own cloth, placed on AI models. The home page says so in a note under the three facts. Keep that note until the pictures are your own: buyers who order from a photo expect to receive what it shows.
 
 | Where on the page | File(s) | Best shape |
 |---|---|---|
-| Slider at the top | `assets/brand/hero.jpg`, `assets/brand/loom.jpg` | wide 16:9, about 1600×900 |
-| Product cards, the four tiles under the slider, "From our mill" | `assets/products/*.jpg` (16 files) | upright 3:4, about 900×1200 |
-| Made to order | `assets/range/kerala-kasavu.jpg`, `assets/products/colour-jari.jpg`, `assets/range/colour-border.jpg`, `assets/products/gift-set.jpg` | upright 3:4 |
-| Our mill | `assets/brand/loom.jpg`, `assets/mill/checked.jpg`, `assets/mill/packing.jpg` | upright 3:4 |
-| New design banner | `assets/products/motif-mundu.jpg` | wide 2:1 |
-| Full-width picture ("Woven in Erode. Worn everywhere.") | `assets/mill/stock-room.jpg` | wide 16:9 |
-| Shop dhotis / Shop kasavu | `assets/range/jari-border.jpg`, `assets/brand/range.jpg` | 9:10 |
+| Picture at the top | `assets/home/hero.jpg`, `assets/home/hero-small.jpg` (same picture, smaller) | 4:3, 1800×1344 |
+| Shop by collection | `assets/home/wedding.jpg`, `festive.jpg`, `kasavu.jpg`, `everyday.jpg` | upright 3:4, 800×1071 |
+| Fresh from the loom | `assets/home/design-24.jpg` (large), `design-32`, `27`, `29`, `02` | upright; the borders are photos of real cloth |
+| Kasavu banner | `assets/home/kasavu-banner.jpg`, `kasavu-banner-phone.jpg` | wide 16:9 with the person on the right; phone square |
+| The classics, first four dhotis | `assets/home/*-worn.jpg`, set with `worn` in `js/products.js` | upright 3:4 |
+| Other product cards and the quick view | `assets/products/*.jpg` (16 files) | upright 3:4, about 900×1200 |
+| Our mill | `assets/home/loom.jpg` (AI picture of a handloom, labelled so) | 4:3; a real photo of your powerlooms is better |
+| All range, market, buyer and shop pages | `assets/pages/*.jpg` (made by `docs/tools/page_pictures.py`), each with a small `-s.jpg` | see `LOOK` in `docs/tools/build_pages.py` |
+| Border designs, folded | `assets/designs/NN-stone*.jpg` (made by `docs/product-photos/stone.py`) | square; our real cloth on a computer-made stone table |
 
 Save your photo over the file of the same name and the site picks it up. Keep files under about 300 KB. Lay cloth on a plain, light surface near a window.
 
@@ -88,7 +92,7 @@ The domain is registered at Namecheap. Its DNS (Namecheap → Domain List → dr
 - **Title and description:** what Google shows in results. The title leads with what buyers search ("Cotton dhoti and kasavu mundu manufacturer, Erode"), then the brand.
 - **Share preview:** `assets/brand/share.jpg` (1200 x 630) is the picture shown when the link is shared on WhatsApp, LinkedIn, Facebook or X.
 - **Structured data** (the `application/ld+json` block): the business name, legal name, address, phone, email, hours and logo, the site name "Drape Shape", and the "Questions" from the buyers panel. If you change those questions, change them in both places.
-- **Main heading:** "Cotton dhotis and kasavu from Erode, India" sits above the tagline as part of the page's one H1.
+- **Main heading:** "Woven in Erode, India" sits above the tagline as part of the page's one H1.
 - **`sitemap.xml`:** the page plus every product and mill photo, so they can appear in Google Images. Update `<lastmod>` when you change the site.
 
 Check them after any change with Google's Rich Results Test (search.google.com/test/rich-results) and a share-preview checker such as opengraph.xyz.
@@ -105,12 +109,12 @@ A website works best when buyers are sent to it:
 
 ## Design
 
-The layout and behaviour follow a fashion storefront the owner chose: running line, sticky header with the name in the centre, slider, product shelves with tabs and arrows, category tiles, full-width pictures, and a dark footer. Nothing of that store's content is used.
+The home page follows a Google Stitch layout the owner chose on 21 Dec 2026: announcement line, header with the name in the centre, framed picture beside a narrow column of words, four collection cards, Fresh from the loom, kasavu banner, The classics, our mill on taupe, three facts, dark footer. Customer words are left out until real ones arrive. Every other page shares its colours, letters, header and buttons.
 
 Everything you see follows the Drape Shape design system ("The idea"):
 - The name is always lowercase, "drape shape", in Newsreader 500, and its full stop is the turmeric dab. The site shows it from the logo files in `assets/logo/`, so never retype it as text. Never set it in capitals, never recolour the dab, never replace it with a circle.
-- Colours: cotton white `#FFFFFF`, loom ink `#1C1A16` for all text, turmeric `#E39B12` only for the dab, unbleached `#F4F1EA`, woven gold `#BB8113` for woven borders only, secondary text `#6E675C`.
-- Type: Newsreader for the name, headlines and the story; Hanken Grotesk for everything else. Sentence case. Square buttons.
+- Colours, every page: ivory `#F5F0E8`, espresso `#33251F` for words and the footer, champagne `#B69A72` for the main button and fine lines (never words on ivory: too pale), taupe `#D9CBB9` for one quiet section a page, turmeric `#E39B12` only for the dab in the logo, secondary text `#6D5B53`. They are set once, at the top of `css/styles.css`.
+- Type: Crimson Pro for headlines, light; Commissioner for everything else. Sentence case; small labels, menus and buttons in capitals. Square buttons.
 
 Logo files on the site:
 - `assets/logo/drape-shape-one-line.svg`: header and menu.

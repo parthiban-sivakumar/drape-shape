@@ -7,6 +7,7 @@
  *             Replace these files with photos of your own stock when you can.
  *             Without an image, a drawn swatch is shown instead.
  *             (Each colour option can also have its own "image".)
+ *  worn     : a picture of a person wearing it, shown on the shelf in place of "image"
  *  base     : cloth colour used in the illustration
  *  borders  : border stripes from top to bottom. c = colour, "gold", "silver",
  *             or "$" for the colour the buyer picks from `options`.
@@ -93,6 +94,7 @@ window.PRODUCTS = [
   {
     id: "gold-jari",
     image: "assets/products/gold-jari.jpg",
+    worn: "assets/home/gold-jari-worn.jpg",
     name: "Gold jari border dhoti",
     category: "jari",
     tag: "Wedding",
@@ -104,6 +106,7 @@ window.PRODUCTS = [
   {
     id: "karrikkan-dhoti",
     image: "assets/products/karrikkan-dhoti.jpg",
+    worn: "assets/home/karrikkan-worn.jpg",
     name: "Karrikkan dhoti",
     category: "classic",
     tag: "Traditional",
@@ -115,6 +118,7 @@ window.PRODUCTS = [
   {
     id: "classic-white",
     image: "assets/products/classic-white.jpg",
+    worn: "assets/home/classic-white-worn.jpg",
     name: "Classic white dhoti",
     category: "classic",
     tag: "Everyday",
@@ -126,6 +130,7 @@ window.PRODUCTS = [
   {
     id: "cream-half-white",
     image: "assets/products/cream-half-white.jpg",
+    worn: "assets/home/cream-half-white-worn.jpg",
     name: "Cream half-white dhoti",
     category: "classic",
     tag: "Natural",

@@ -1,83 +1,96 @@
 /* Dhoti border designs (/dhotis/designs/): only these pages load this file. */
-.dz-sec { padding-top: 40px; }
-.dz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.dz-chip { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 1px solid var(--line-2); font: 500 14px/20px var(--sans); transition: background-color .2s, color .2s, border-color .2s; }
-.dz-chip span { color: var(--sec); font-weight: 400; }
-.dz-chip:hover { border-color: var(--ink); }
-.dz-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
-.dz-chip[aria-pressed="true"] span { color: var(--line-2); }
+.dz-intro { padding-top: 24px; }
+.pg .dz-intro h1 { margin-top: 12px; font-size: clamp(38px, 3.9vw, 56px); line-height: 1.08; }
+.dz-chips { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.dz-chip { position: relative; display: inline-flex; align-items: baseline; gap: 6px; padding: 14px 0; font: 500 14px/20px var(--sans); color: var(--sec); transition: color .2s; }
+.dz-chip span { font-size: 12px; font-weight: 400; }
+.dz-chip:hover, .dz-chip[aria-pressed="true"] { color: var(--ink); }
+.dz-chip[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
 
-.dz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 16px; }
-.rp-sec > h2 + .dz-grid { margin-top: 24px; }
+.dz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+.dz-list { grid-auto-flow: dense; }
 .dz-card { display: block; }
 .dz-ph { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--unbleached); }
 .dz-ph img { width: 100%; height: 100%; object-fit: cover; }
-.dz-ph .dz-alt { position: absolute; inset: 0; object-position: 50% 0; opacity: 0; transition: opacity .45s var(--ease); }
+.dz-ph .dz-alt { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
 @media (hover: hover) { .dz-card:hover .dz-alt { opacity: 1; } }
 .dz-card:focus-visible .dz-alt { opacity: 1; }
-.dz-card h3 { margin-top: 12px; font: 500 18px/24px var(--serif); letter-spacing: -0.015em; }
+.pg .dz-card h3 { margin-top: 2px; font-size: 20px; line-height: 26px; }
 .dz-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.dz-ref { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--sec); }
+.dz-ref { display: block; margin-top: 14px; font: 500 11px/16px var(--sans); letter-spacing: 1.1px; text-transform: uppercase; color: var(--sec); }
+.dz-list:not(.is-filtered) .dz-big { display: flex; flex-direction: column; grid-column: span 2; grid-row: span 2; }
+.dz-list:not(.is-filtered) .dz-big .dz-ph { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+.dz-list:not(.is-filtered) .dz-big-a { grid-column: 3 / span 2; }
+.dz-list:not(.is-filtered) .dz-big-b { grid-column: 1 / span 2; }
+.dz-big .dz-ph img { position: absolute; inset: 0; object-position: 50% 0; }
 
-.dz-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 20px; }
+.dz-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; padding-top: 8px; }
 .dz-main { margin: 0; }
 .dz-main img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: contain; background: var(--unbleached); }
-.dz-main img.is-border { object-fit: cover; }
+.dz-main img.is-cover { object-fit: cover; object-position: 50% 0; }
 .dz-zoom { position: relative; overflow: hidden; background: var(--unbleached); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .dz-zoom.has-zoom { cursor: zoom-in; }
 .dz-zoom.is-max { cursor: zoom-out; }
 .dz-zoom.is-pan { touch-action: none; }
 .dz-zoom img { transition: transform .2s ease-out; will-change: transform; }
-.dz-badge { position: absolute; top: 12px; right: 12px; padding: 3px 9px; background: rgba(28, 26, 22, .78); color: var(--white); font: 500 12px/18px var(--sans); pointer-events: none; }
-.dz-main figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--sec); }
+.dz-badge { position: absolute; top: 12px; right: 12px; padding: 3px 9px; background: rgba(51, 37, 31, .78); color: var(--white); font: 500 12px/18px var(--sans); pointer-events: none; }
+.dz-main figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--sec); }
 .dz-tools { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; }
 .dz-levels { display: inline-flex; border: 1px solid var(--line-2); }
 .dz-levels button { min-width: 38px; height: 30px; padding: 0 8px; text-align: center; font: 500 13px/20px var(--sans); color: var(--ink); }
 .dz-levels button + button { border-left: 1px solid var(--line-2); }
 .dz-levels button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
-.dz-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.dz-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .dz-thumb img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; background: var(--unbleached); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s; }
 .dz-thumb[aria-current="true"] img { outline-color: var(--ink); }
 .dz-thumb:hover img { outline-color: var(--line-2); }
 .dz-thumb[aria-current="true"]:hover img { outline-color: var(--ink); }
 .dz-thumb span { display: block; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--sec); }
 .dz-thumb[aria-current="true"] span { color: var(--ink); }
-.dz-info { position: sticky; top: 88px; }
-.rp .dz-info h1 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -0.025em; }
-.dz-rows { margin-top: 32px; border-top: 1px solid var(--line); }
-.dz-rows > div { grid-template-columns: 110px minmax(0, 1fr); padding: 12px 0; border-top: 0; }
-.dz-note { margin-top: 24px; font-size: 13px; line-height: 20px; color: var(--sec); }
-.dz-pn { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: end; margin-top: 64px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 17px/24px var(--serif); }
-.dz-pn span { display: block; font: 400 13px/20px var(--sans); color: var(--sec); }
+.dz-info { position: sticky; top: 104px; }
+.pg .dz-info h1 { margin-top: 16px; font-size: clamp(34px, 3.3vw, 48px); line-height: 1.1; }
+.dz-lead { margin-top: 18px; font-size: 16px; line-height: 26px; color: var(--sec); }
+.dz-rows { margin: 40px 0 0; border-top: 1px solid var(--line); }
+.dz-rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.dz-rows dt { font: 500 11px/22px var(--sans); letter-spacing: 1.1px; text-transform: uppercase; color: var(--sec); }
+.dz-rows dd { margin: 0; font-size: 15px; line-height: 22px; }
+.dz-weave { padding-top: 96px; }
+.dz-weave .pg-ph { aspect-ratio: 21 / 9; }
+.dz-weave p { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 13px; line-height: 20px; color: var(--sec); }
+.dz-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 20px/26px var(--serif); }
+.dz-pn span { display: block; margin-bottom: 4px; font: 500 11px/16px var(--sans); letter-spacing: 1.1px; text-transform: uppercase; color: var(--sec); }
 .dz-pn a:last-child { text-align: right; }
 .dz-pn a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.dz-pn .dz-all { font: 500 13px/24px var(--sans); }
 
 /* the small pictures stand beside the large one, so both fit on a laptop screen */
 @media (min-width: 1024px) {
   .dz-gallery { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: start; }
   .dz-main { grid-column: 2; grid-row: 1; }
-  .dz-main img { max-height: calc(100vh - 190px); min-height: 460px; }
+  .dz-main img { max-height: calc(100vh - 220px); min-height: 460px; }
   .dz-thumbs { grid-column: 1; grid-row: 1; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 0; }
   .dz-thumb span { margin-top: 6px; font-size: 11px; line-height: 14px; }
 }
 @media (max-width: 1023px) {
-  .dz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dz-grid { gap: 36px 16px; }
   .dz-top { gap: 32px; }
 }
 @media (max-width: 767px) {
-  .dz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
-  .dz-card h3 { font-size: 16px; line-height: 21px; }
-  .dz-chips { flex-wrap: nowrap; margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)); padding: 0 var(--m); overflow-x: auto; scrollbar-width: none; }
+  .dz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .dz-list:not(.is-filtered) .dz-big { display: block; grid-column: 1 / -1; grid-row: auto; }
+  .dz-list:not(.is-filtered) .dz-big .dz-ph { aspect-ratio: 760 / 1079; }
+  .pg .dz-card h3 { font-size: 17px; line-height: 22px; }
+  .dz-chips { flex-wrap: nowrap; gap: 24px; margin: 0 calc(-1 * var(--m)) 28px; padding: 0 var(--m); overflow-x: auto; scrollbar-width: none; }
   .dz-chips::-webkit-scrollbar { display: none; }
-  .dz-chip { flex: none; height: 44px; }
+  .dz-chip { flex: none; }
+  .dz-chip[aria-pressed="true"]::after { bottom: 0; }
   .dz-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .dz-info { position: static; }
   .dz-levels button { min-width: 48px; height: 44px; }
   .dz-hint { display: none; }
   .dz-thumbs { gap: 8px; }
   .dz-thumb span { font-size: 11px; line-height: 14px; }
-  .dz-pn { grid-template-columns: 1fr 1fr; margin-top: 44px; font-size: 16px; }
-  .dz-pn .dz-all { grid-column: 1 / -1; grid-row: 2; text-align: center; padding: 10px 0; }
+  .dz-weave { padding-top: 56px; }
+  .dz-weave .pg-ph { aspect-ratio: 5 / 4; }
+  .dz-pn { margin-top: 44px; font-size: 17px; line-height: 23px; }
 }
 @media (prefers-reduced-motion: reduce) { .dz-ph .dz-alt, .dz-chip, .dz-thumb img, .dz-zoom img { transition: none; } }

@@ -9,10 +9,12 @@
     var buttons = chips.querySelectorAll('[data-filter]');
     var cards = document.querySelectorAll('.dz-grid .dz-card');
     var count = document.querySelector('[data-count]');
+    var list = document.querySelector('.dz-list');
     var show = function (key, remember) {
       var shown = 0;
       each(cards, function (c) { var on = key === 'all' || c.getAttribute('data-group') === key; c.hidden = !on; if (on) shown += 1; });
       each(buttons, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === key)); });
+      if (list) list.classList.toggle('is-filtered', key !== 'all');      // the large cards go back to normal size
       if (count) count.textContent = shown + ' designs shown';
       if (remember) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
     };
@@ -34,7 +36,7 @@
         main.src = t.getAttribute('href');
         main.width = +t.getAttribute('data-w'); main.height = +t.getAttribute('data-h');
         main.alt = t.getAttribute('data-alt');
-        main.classList.toggle('is-border', /-border\.jpg/.test(t.getAttribute('href')));
+        main.classList.toggle('is-cover', t.hasAttribute('data-cover'));
         if (cap) cap.textContent = t.getAttribute('data-cap');
         each(thumbs, function (o) { if (o === t) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
         if (zoom) zoom.reset();
