@@ -51,6 +51,16 @@ main h3 { font: 500 22px/28px var(--serif); letter-spacing: -.02em; }
 .new-grid s { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(51, 37, 31, .18); }
 .new-grid b { margin-top: 8px; font: 500 15px/22px var(--sans); letter-spacing: .2px; }
 .new-grid small { font-size: 13px; line-height: 20px; color: var(--sec); }
+.saree-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
+.saree-row .ph { display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--unbleached); }
+.saree-row img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.saree-row a:hover img { transform: scale(1.05); }
+.saree-row b, .saree-row small { display: block; }
+.saree-row b { margin-top: 14px; font: 500 15px/22px var(--sans); letter-spacing: .2px; }
+.saree-row small { font-size: 13px; line-height: 20px; color: var(--sec); }
+@media (max-width: 1023px) { .saree-row { grid-template-columns: 1fr 1fr; gap: 28px 16px; } }
+@media (max-width: 767px) { .saree-row { gap: 26px 8px; } }
+@media (prefers-reduced-motion: reduce) { .saree-row img { transition: none; } }
 
 /* ---------- Kasavu picture ---------- */
 .wide { position: relative; display: flex; align-items: center; min-height: 540px; overflow: hidden; background: var(--unbleached); }

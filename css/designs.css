@@ -94,3 +94,21 @@
   .dz-pn { margin-top: 44px; font-size: 17px; line-height: 23px; }
 }
 @media (prefers-reduced-motion: reduce) { .dz-ph .dz-alt, .dz-chip, .dz-thumb img, .dz-zoom img { transition: none; } }
+
+/* Cotton sarees (/cotton-sarees/): the same cards, in the taller shape of a worn saree. */
+.sr-grid .dz-ph { aspect-ratio: 4 / 5; }
+.sr-line { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--sec); }
+.sr-ask { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 5; padding: 28px; background: var(--unbleached); }
+.pg .sr-ask h3 { margin-top: 12px; font-size: 24px; line-height: 30px; }
+.sr-ask p { margin-top: 10px; font-size: 14px; line-height: 22px; color: var(--sec); }
+.sr-ask .pg-link { align-self: flex-start; margin-top: 18px; }
+.sr-borders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.sr-borders figure { margin: 0; }
+.sr-borders .pg-ph { aspect-ratio: 23 / 10; }
+.pg .sr-borders h3 { margin-top: 16px; font-size: 20px; line-height: 26px; }
+.sr-borders p { margin-top: 4px; font-size: 14px; line-height: 22px; color: var(--sec); }
+@media (max-width: 1023px) { .sr-ask { padding: 20px; } }
+@media (max-width: 767px) {
+  .sr-borders { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sr-ask { aspect-ratio: auto; grid-column: 1 / -1; padding: 28px 20px; }
+}
