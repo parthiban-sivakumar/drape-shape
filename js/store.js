@@ -61,7 +61,7 @@
   function row(it) {
     var p = byId[it.id], li = el('li'), pic = el('a', 'drawer-thumb'), img = el('img'), mid = el('div'), q = el('div', 'qty'), end = el('div', 'st-end');
     pic.href = p.url; pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true'); img.src = p.img; img.alt = ''; pic.appendChild(img);
-    var h = el('h3'), a = el('a', '', p.name); a.href = p.url; h.appendChild(a); mid.appendChild(h); mid.appendChild(el('small', '', p.border));
+    var h = el('h3'), a = el('a', '', p.name); a.href = p.url; h.appendChild(a); mid.appendChild(h); mid.appendChild(el('small', '', p.detail));
     [['-1', '\u2212', 'One less'], ['1', '+', 'One more']].forEach(function (b, i) {
       var btn = el('button', '', b[1]); btn.type = 'button'; btn.setAttribute('data-line', it.id); btn.setAttribute('data-by', b[0]); btn.setAttribute('aria-label', b[2] + ': ' + p.name);
       if (i) q.appendChild(el('output', '', it.qty)); q.appendChild(btn);
@@ -211,7 +211,7 @@
       setPin(d.pin);
       var t = sums(), z = zone(d.pin), town = d.city + ', ' + d.state, fee = t.free ? 'Free' : t.open ? 'to be confirmed' : rs(t.fee), total = rs(t.total) + (t.open ? ' + delivery' : '');
       var order = { kind: 'order', name: d.name, phone: d.phone, email: d.email, address: d.address, city: town, pin: d.pin, notes: d.notes,
-        items: cart.map(function (it) { var p = byId[it.id]; return { code: p.code, name: p.name, size: p.border, colour: '', qty: it.qty, price: p.price, amount: p.price * it.qty }; }),
+        items: cart.map(function (it) { var p = byId[it.id]; return { code: p.code, name: p.name, size: p.detail, colour: '', qty: it.qty, price: p.price, amount: p.price * it.qty }; }),
         subtotal: t.sub, delivery: t.fee, deliveryText: fee, deliveryDays: z.from + ' to ' + z.to + ' working days', total: t.total, totalText: total };
       var text = function (id) {
         return ['Hello Drape Shape, I have placed an order on your website' + (id ? ' (order ' + id + ')' : '') + '.', '']

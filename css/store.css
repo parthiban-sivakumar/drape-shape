@@ -29,7 +29,19 @@ button.sub-ask { cursor: pointer; }
 .st-steps span { display: block; margin-top: 2px; font-size: 14px; line-height: 21px; color: var(--sec); }
 .st-out { font: 500 12px/16px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--sec); }
 
-/* One saree */
+/* The front page: the sarees, then the dhotis */
+.st-kinds { display: flex; flex-wrap: wrap; gap: 10px; }
+.st-kinds .dz-chip { text-decoration: none; }
+.st-row { padding-top: 64px; }
+.st-row .pg-head { margin-bottom: 28px; }
+.pg .st-row .pg-head h2 { margin-top: 0; }
+.st-sub { margin-top: 8px; font-size: 15px; line-height: 23px; color: var(--sec); }
+.st-men .dz-ph { aspect-ratio: 760 / 1079; }
+.st-all { display: none; }
+.st-page .sub-nav a[aria-current] { text-decoration: underline; }
+.st-page .st-wide { grid-column: 1 / -1; aspect-ratio: auto; }
+
+/* One item */
 .st-info { position: static; }
 .st-price { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
 .st-price b { font: 500 30px/36px var(--serif); letter-spacing: -.02em; }
@@ -111,6 +123,9 @@ button.sub-ask { cursor: pointer; }
   .st-page [id] { scroll-margin-top: 124px; }
   .st-cost { margin: 6px 0 12px; }
   .st-page .dz-chips { gap: 8px; margin-bottom: 24px; }
+  .st-row { padding-top: 44px; }
+  .st-row .pg-head > .pg-link { display: none; }
+  .st-all { display: flex; margin-top: 24px; }
   .st-how { padding-top: 40px; }
   .st-steps { padding: 24px 20px; }
   .st-steps ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
